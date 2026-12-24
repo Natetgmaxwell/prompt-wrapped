@@ -335,7 +335,12 @@
 
     function writeHash(h) {
       if (location.hash === h) return;
-      try { history.replaceState(null, '', h); }
+      try {
+        var first = chapters[0] && chapters[0].slug;
+        var target = h;
+        if (h === '#/cover' || (first && h === '#/' + first)) target = location.pathname + location.search;
+        history.replaceState(null, '', target);
+      }
       catch (e) { try { location.hash = h; } catch (e2) { } }
     }
     function fire(el, name, detail) { try { el.dispatchEvent(new CustomEvent(name, { detail: detail || {} })); } catch (e) { } }

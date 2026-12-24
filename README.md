@@ -93,3 +93,7 @@ Omarchy palettes: https://github.com/basecamp/omarchy/tree/master/themes (each `
 | top_prompts_build.py | optional "Your Top Prompts 2026" txt playlist |
 
 The build is the exact source of https://wrapped.nateterrence.net/. Built with Hermes Agent + gbrain and a swarm of subagents. Numbers are real; caveats are footnoted on the slides. MIT-style: use it, fork it, change it.
+
+## Share kit
+
+The deck has a Share button in every header (or press `S`). It opens a panel where anyone can edit the post text and send it to their own X composer, or download the stat cards (`x/x-*.png`, or `x/share-kit.zip` for all of them) and copy one to the clipboard to paste into the post. Drop your own cards in `site/x/` and list them in the `CARDS` array of the share script in `template.html`.
