@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E110B">
+<meta property="og:title" content="Prompt Wrapped 2026 — The logs read back to you.">
+<meta property="og:description" content="The log read back: how Nathan prompted TARS in 2026. 5,733 prompts, 435,070 words, 1,001 sessions, 18 models, one brain.">
+<meta property="og:image" content="https://wrapped.nateterrence.net/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wrapped.nateterrence.net/">
+<link rel="canonical" href="https://wrapped.nateterrence.net/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Natetgmaxwell">
+<meta name="twitter:creator" content="@Natetgmaxwell">
+<meta name="twitter:title" content="Prompt Wrapped 2026">
+<meta name="twitter:description" content="The log read back: how Nathan prompted TARS in 2026. 5,733 prompts, 435,070 words, 1,001 sessions, 18 models, one brain.">
+<meta name="twitter:image" content="https://wrapped.nateterrence.net/og.png">
+<title>Prompt Wrapped 2026 — The logs read back to you.</title>
+<meta name="description" content="Prompt Wrapped 2026 — the log read back. Nathan's prompts to TARS, 16 Apr → 24 Dec 2026: 5,733 prompts, 435,070 words, 1,001 sessions, 18 models, one brain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<script>window.__errors=[];addEventListener('error',function(e){window.__errors.push(String((e&&e.message)||e))});addEventListener('unhandledrejection',function(e){window.__errors.push('rejection: '+String(e&&e.reason))});
+try{ if(!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim'); }catch(e){}</script>
+<noscript><style>[data-reveal]{opacity:1!important;transform:none!important;animation:none!important}.mb-bar,.m-bar,.pat-rule{transform:none!important}.cell{opacity:var(--o,.25)!important}.dim-seg,.b-fill,.dr-b,.rt-t i{transform:none!important}</style></noscript>
+<script>
+(function(){
+  var THEMES = /*__THEMES__*/;
+  window.__THEMES = THEMES;
+  function vars(c){
+    return '{'+
+      '--ink:'+c.ink+';--ink-2:'+c.ink2+';--ink-3:'+c.ink3+';'+
+      '--bone:'+c.bone+';--bone-2:'+c.bone2+';--dim:'+c.dim+';'+
+      '--acid:'+c.acid+';--signal:'+c.signal+';--olive:'+c.olive+';'+
+      '--c-mm27:'+c.cMm27+';--c-mm3:'+c.cMm3+';--c-glm:'+c.cGlm+';--c-ds:'+c.cDs+';--c-claude:'+c.cClaude+';'+
+      '--c-unknown:'+c.cUnknown+';--c-other:'+c.cOther+';'+
+      '--line:color-mix(in srgb,var(--bone) 16%,transparent);--line-strong:color-mix(in srgb,var(--bone) 34%,transparent);--track:color-mix(in srgb,var(--bone) 7%,transparent);'+
+      '--bg:'+c.ink+';--fg:'+c.bone+';--accent:'+c.acid+';--accent2:'+c.signal+';--muted:'+c.dim+';}';
+  }
+  var css='';
+  for(var i=0;i<THEMES.length;i++){ css+='html[data-theme="'+THEMES[i].id+'"]'+vars(THEMES[i].colors)+'\n'; }
+  var st=document.createElement('style'); st.id='theme-styles'; st.textContent=css; document.head.appendChild(st);
+  var m=/[?&]theme=([\w-]+)/.exec(location.search); var id=(m&&m[1])||null;
+  if(!id){ try{ id=localStorage.getItem('pw-theme'); }catch(e){} }
+  if(!id || !THEMES.some(function(t){return t.id===id;})) id='astro';
+  document.documentElement.setAttribute('data-theme', id);
+})();
+</script>
+<style>
+/* ============================================================
+   PROMPT WRAPPED 2026 — tokens (design/DESIGN.md)
+   ============================================================ */
+:root{
+  /* default theme = Astro (X profile). Real palettes are injected per data-theme below. */
+  --ink:#0E110B; --ink-2:#090B07; --ink-3:#161B11;
+  --bone:#F5EEE0; --bone-2:#D8C8AE; --dim:#9C9B84;
+  --line:color-mix(in srgb, var(--bone) 16%, transparent); --line-strong:color-mix(in srgb, var(--bone) 34%, transparent);
+  --acid:#D9BE72; --signal:#C9683F; --olive:#7F9455; --track:color-mix(in srgb, var(--bone) 7%, transparent);
+  --c-mm27:#6C86A0; --c-mm3:#D9BE72; --c-glm:#7F9455; --c-ds:#F5EEE0; --c-claude:#A77983;
+  --c-unknown:#232B1E; --c-other:#3A432A; --sel:#263018;
+  --font-display:"Bricolage Grotesque","Archivo Expanded","Helvetica Neue",Arial,sans-serif;
+  --font-serif:"Instrument Serif","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --font-mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r1:2px; --r2:4px;
+  --e-out:cubic-bezier(.16,1,.3,1); --e-reveal:cubic-bezier(.2,.8,.2,1);
+  --t-bar:1000ms;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* engine aliases */
+  --bg:#0E110B; --fg:#F5EEE0; --accent:#D9BE72; --accent2:#C9683F; --muted:#9C9B84;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{
+  margin:0;background:var(--ink);color:var(--bone);
+  font-family:var(--font-display);font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+}
+::selection{background:var(--acid);color:var(--ink)}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+i,em,s{font-style:normal;text-decoration:none}
+h1,h2,h3,p,blockquote{margin:0}
+
+.grain{position:fixed;inset:0;z-index:900;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:var(--grain);background-size:240px 240px}
+
+/* reveal fallback: if the reveal system never runs, land on the final frame anyway */
+@keyframes rev-fb{to{opacity:1;transform:none}}
+[data-reveal]{animation:rev-fb .01s linear 2.6s forwards}
+
+/* ============================================================
+   BUTTONS / LABELS / RECEIPTS
+   ============================================================ */
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-weight:500;font-size:clamp(9px,.76cqw,11px);line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--bone);white-space:nowrap}
+.k-dot{width:6px;height:6px;background:var(--acid);border-radius:1px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-mono);font-weight:500;font-size:clamp(8.5px,.76cqw,11px);line-height:1;letter-spacing:.14em;text-transform:uppercase;padding:clamp(10px,.95cqw,14px) clamp(13px,1.3cqw,19px);border-radius:var(--r1);border:1px solid transparent;text-decoration:none;transition:transform .25s var(--e-out),background .2s ease,color .2s ease,border-color .2s ease;white-space:nowrap}
+.btn-acid{background:var(--acid);color:var(--ink)}
+.btn-acid:hover{transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line-strong);color:var(--bone)}
+.btn-ghost:hover{border-color:var(--acid);color:var(--acid)}
+.btn:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+.stamp{display:inline-flex;flex-direction:column;gap:2px;align-items:center;border:1.5px solid var(--signal);color:var(--signal);border-radius:var(--r1);padding:8px 14px 9px;transform:rotate(-4deg);text-transform:uppercase;font-family:var(--font-mono);line-height:1.1}
+.stamp b{font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:.04em}
+.stamp span{font-size:8.5px;letter-spacing:.16em;font-weight:500}
+.rcpt{width:100%;font-family:var(--font-mono);font-size:clamp(8.5px,.78cqw,11px);letter-spacing:.1em;text-transform:uppercase}
+.rcpt-row{display:flex;align-items:baseline;gap:8px;padding:clamp(6px,.62cqw,9px) 0;border-bottom:1px solid var(--line)}
+.rcpt-row span:first-child{color:var(--dim)}
+.rcpt-dots{flex:1;border-bottom:1px dotted var(--line-strong);transform:translateY(-3px)}
+.rcpt-row b{font-weight:500;color:var(--bone)}
+
+/* ============================================================
+   DECK + SLIDE FRAME
+   ============================================================ */
+.w-deck{background:var(--ink);scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.slide{
+  position:relative;width:100%;max-width:1440px;margin:0 auto;height:100dvh;min-height:520px;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(80cqw 50cqw at 88% -12%, color-mix(in srgb, var(--acid) 8%, transparent), transparent 62%),
+    radial-gradient(60cqw 40cqw at -8% 108%, color-mix(in srgb, var(--signal) 5%, transparent), transparent 65%),
+    var(--ink);
+  padding:32px 52px 20px;
+  display:flex;flex-direction:column;
+  container-type:inline-size;container-name:slide;
+}
+.slide::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background-image:var(--grain);background-size:240px 240px;opacity:.07;mix-blend-mode:overlay}
+.slide>*{position:relative;z-index:1}
+.slide-head,.slide-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;font-family:var(--font-mono);font-weight:500;font-size:clamp(8.5px,.72cqw,10.5px);line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);flex:none}
+.slide-head{padding-bottom:13px;border-bottom:1px solid var(--line)}
+.slide-head .s-meta{text-align:center;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wordmark{font-family:var(--font-display);font-weight:800;font-size:clamp(12px,1.02cqw,15px);letter-spacing:.01em;color:var(--bone);text-transform:uppercase;white-space:nowrap}
+.wordmark em{color:var(--acid);font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacing:0;font-size:1.18em}
+.s-count{display:flex;align-items:center;justify-content:flex-end;gap:clamp(8px,1cqw,14px);white-space:nowrap}
+.s-count b{color:var(--bone);font-weight:500;font-variant-numeric:tabular-nums}
+.snd{font-family:var(--font-mono);font-size:clamp(7.5px,.62cqw,9px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding:4px 6px;border:1px solid transparent;border-radius:var(--r1);transition:color .2s,border-color .2s}
+.snd:hover{color:var(--bone);border-color:var(--line)}
+.snd[aria-pressed="true"]{color:var(--acid);border-color:color-mix(in srgb, var(--acid) 50%, transparent)}
+.slide-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.dots{display:flex;gap:5px;justify-content:center}
+.dots i{width:4px;height:4px;background:var(--line-strong);opacity:.7}
+.dots i.on{background:var(--acid);opacity:1}
+.replay{justify-self:end;font-family:var(--font-mono);font-size:clamp(8px,.66cqw,9.5px);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:var(--r1);padding:6px 9px;line-height:1;transition:color .2s,border-color .2s}
+.replay:hover{color:var(--acid);border-color:var(--acid)}
+.s-body{flex:1;display:flex;flex-direction:column;min-height:0;padding-top:clamp(12px,1.6cqw,24px)}
+
+/* shared slide type */
+.lead{display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(16px,2.6cqw,40px);flex:none}
+.lead .narrator{flex:0 1 42%;text-align:right;max-width:30ch}
+.narrator{font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:clamp(18px,2.1cqw,30px);line-height:1.07;letter-spacing:-.012em;color:var(--bone);margin:0}
+.narrator b{font-family:var(--font-display);font-style:normal;font-weight:700;color:var(--acid);letter-spacing:-.01em}
+.footnote{font-family:var(--font-mono);font-size:clamp(7.5px,.64cqw,9px);line-height:1.55;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin:clamp(8px,1cqw,14px) 0 0;flex:none}
+.footnote b{color:var(--bone-2);font-weight:500}
+.foot-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:auto;padding-top:clamp(8px,1cqw,16px);flex:none}
+.foot-row .footnote{margin:0;max-width:92ch}
+.cta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.cta .btn{flex:none}
+.panel{border-top:1px solid var(--line-strong);padding-top:10px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;gap:12px;font-family:var(--font-mono);font-weight:500;font-size:clamp(8px,.7cqw,10px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:clamp(8px,1cqw,14px);white-space:nowrap}
+.panel-head b{color:var(--acid);font-weight:500}
+
+/* charts inherit mono for label voice (engine reads element font) */
+.w-chart{font-family:var(--font-mono)}
+.w-chart .w-legend{font:500 clamp(8px,.68cqw,9.5px)/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;gap:6px 12px;margin-top:10px;color:var(--dim)}
+.w-chart .w-legend i{border-radius:1px;width:8px;height:8px;margin-right:5px}
+.w-tip{border-radius:2px;font-family:var(--font-mono);letter-spacing:.04em}
+.w-rail{right:14px;font-family:var(--font-mono);font-size:9px;letter-spacing:.14em}
+.w-rail-label{display:none}
+.w-rail-dot{width:5px;height:5px;border-radius:1px;background:var(--dim)}
+.w-rail-dot[aria-current="step"]{background:var(--acid);height:18px}
+.w-rail-dot:hover{background:var(--bone)}
+.w-next{display:none}
+
+/* ============================================================
+   01 COLD OPEN
+   ============================================================ */
+.s-cover{padding-top:26px}
+.s1-body{padding-top:clamp(10px,1.4cqw,20px)}
+.s1-kicker{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.s1-kicker .mono-dim{font-family:var(--font-mono);font-size:clamp(8.5px,.72cqw,10.5px);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.s1-title{margin:auto 0;font-weight:800;font-size:clamp(62px,15.4cqw,222px);line-height:.78;letter-spacing:-.045em;text-transform:uppercase;font-variation-settings:"wdth" 100,"opsz" 96}
+.s1-title .t-l1,.s1-title .t-l2{display:block;white-space:nowrap}
+.s1-title .t-l2{color:transparent;-webkit-text-stroke:2px var(--bone)}
+.s1-title .t-yr{font-family:var(--font-serif);font-style:italic;font-weight:400;text-transform:none;color:var(--acid);-webkit-text-stroke:0;font-size:.52em;line-height:0;letter-spacing:-.02em;margin-left:.07em;position:relative;top:-.03em}
+.s1-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(18px,3.4cqw,50px);margin-top:auto}
+.terminal{flex:0 1 52%;min-width:0;border:1px solid var(--line-strong);border-radius:var(--r1);background:var(--ink-2);overflow:hidden}
+.term-bar{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:clamp(8px,.64cqw,9.5px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.term-line{padding:clamp(12px,1.3cqw,20px) 14px clamp(8px,.7cqw,11px);font-family:var(--font-mono);font-weight:500;font-size:clamp(13px,1.42cqw,20px);line-height:1.4;letter-spacing:-.01em;color:var(--bone);white-space:nowrap;overflow:hidden}
+.term-line .chev{color:var(--acid);margin-right:10px}
+.cursor{display:inline-block;width:.5em;height:1.02em;background:var(--acid);vertical-align:-.12em;margin-left:3px;animation:blink 1050ms steps(1) infinite}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.term-meta{padding:0 14px clamp(11px,1cqw,15px);font-family:var(--font-mono);font-size:clamp(8px,.66cqw,10px);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.s1-narr{flex:0 1 40%;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(10px,1.2cqw,18px);padding-bottom:2px}
+.s1-narr .mono-dim{font-family:var(--font-mono);font-size:clamp(8.5px,.72cqw,10.5px);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+
+/* ============================================================
+   02 THE TOTAL
+   ============================================================ */
+.s2-hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:0;gap:clamp(2px,.5cqw,8px)}
+.s2-num{display:block;font-weight:800;font-size:clamp(120px,29cqw,418px);line-height:.76;letter-spacing:-.055em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;font-variation-settings:"wdth" 100,"opsz" 96;margin-left:-.02em}
+.s2-unit{align-self:flex-start;margin-top:clamp(2px,.6cqw,8px);white-space:nowrap;font-family:var(--font-mono);font-weight:500;font-size:clamp(10px,.95cqw,14px);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);line-height:1.5}
+.s2-receipt{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(6px,.8cqw,10px);border-top:1px solid var(--line-strong);padding-top:clamp(10px,1.2cqw,18px)}
+.rr{padding:0 clamp(10px,1.6cqw,24px);border-left:1px solid var(--line);min-width:0}
+.rr:first-child{padding-left:0;border-left:0}
+.rr-k{display:block;font-family:var(--font-mono);font-size:clamp(8px,.72cqw,10px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.rr-v{display:block;font-weight:800;font-size:clamp(20px,2.3cqw,33px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.rr-v small{font-family:var(--font-mono);font-weight:500;font-size:.4em;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.s2-micro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:auto;padding-top:clamp(10px,1.2cqw,18px);flex:none}
+.s2-micro .mono{font-family:var(--font-mono);font-size:clamp(8px,.7cqw,10px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);line-height:1.6}
+.s2-micro .mono b{color:var(--bone);font-weight:500}
+
+/* ============================================================
+   03 YEAR — month barcode
+   ============================================================ */
+.hm{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(6px,.9cqw,14px);flex:1;min-height:0;margin-top:clamp(10px,1.4cqw,22px)}
+.hm-col{display:flex;flex-direction:column;min-width:0}
+.hm-cells{flex:1;display:flex;flex-direction:column;gap:2px;min-height:0}
+.cell{flex:1 1 0;min-height:2px;background:var(--acid);opacity:var(--o,.25);transition:opacity .55s ease;transition-delay:var(--d,0ms)}
+.cell.zero{background:color-mix(in srgb, var(--bone) 4%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--bone) 26%, transparent);opacity:1}
+.cell.pre{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--bone) 7%, transparent);opacity:1}
+.cell.gap{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--signal) 55%, transparent);opacity:1}
+.cell.peak{box-shadow:0 0 0 2px var(--signal),0 0 22px color-mix(in srgb, var(--signal) 45%, transparent);opacity:1;z-index:2}
+.anim .slide:not(.w-active) .cell{opacity:0}
+.anim .slide:not(.w-active) .cell.zero,.anim .slide:not(.w-active) .cell.pre,.anim .slide:not(.w-active) .cell.gap,.anim .slide:not(.w-active) .cell.peak{opacity:1}
+.hm-lab{display:flex;justify-content:flex-start;align-items:baseline;gap:8px;font-family:var(--font-mono);font-size:clamp(8px,.74cqw,10.5px);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-top:8px;white-space:nowrap}
+.hm-lab b{color:var(--bone);font-weight:500}
+.hm-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-family:var(--font-mono);font-size:clamp(7.5px,.66cqw,9.5px);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.hm-legend .lg{width:9px;height:9px;background:var(--acid);opacity:var(--o,1);border-radius:1px}
+.hm-legend .lg.hollow{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--bone) 30%, transparent)}
+.hm-legend .lg.ring{background:color-mix(in srgb, var(--acid) 72%, transparent);box-shadow:0 0 0 1.5px var(--signal)}
+.hm-legend b{color:var(--signal);font-weight:500}
+.hm-lab b.peak{color:var(--signal)}
+.hm-legend i{display:inline-flex;align-items:center;gap:6px}
+.stats4{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-strong);margin-top:clamp(8px,1cqw,16px);padding-top:clamp(9px,1.1cqw,15px);flex:none}
+.st{padding:0 clamp(10px,1.4cqw,20px);border-left:1px solid var(--line);min-width:0}
+.st:first-child{padding-left:0;border-left:0}
+.st-k{display:block;font-family:var(--font-mono);font-size:clamp(7.5px,.66cqw,9.5px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.st-v{display:block;font-weight:800;font-size:clamp(17px,1.95cqw,28px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.st-s{display:block;font-family:var(--font-mono);font-size:clamp(7.5px,.62cqw,9px);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:5px}
+
+/* ============================================================
+   04 SHAPE — monthly bars
+   ============================================================ */
+.s4-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(8px,1.2cqw,18px);flex:none}
+.s4-hero{display:flex;align-items:flex-end;gap:clamp(10px,1.4cqw,20px)}
+.s4-pct{font-weight:800;font-size:clamp(52px,7.4cqw,108px);line-height:.8;letter-spacing:-.05em;color:var(--acid);font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 100,"opsz" 96}
+.s4-cap{font-family:var(--font-mono);font-size:clamp(8px,.74cqw,10.5px);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);line-height:1.6;max-width:52ch;padding-bottom:clamp(4px,.7cqw,10px)}
+.s4-cap b{color:var(--bone);font-weight:500}
+.mbars{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;padding-top:clamp(20px,2.4cqw,34px)}
+.mb-plot{flex:1;display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(8px,1.5cqw,22px);align-items:end;min-height:0;border-bottom:1px solid var(--line-strong)}
+.mb-col{position:relative;height:100%;display:flex;align-items:flex-end}
+.mb-bar{display:block;width:100%;height:var(--h);background:var(--bone);opacity:.82;transform-origin:bottom;transition:transform .9s var(--e-out);transition-delay:var(--d,0ms)}
+.anim .slide:not(.w-active) .mb-bar{transform:scaleY(0)}
+.mb-bar.hi{background:var(--acid);opacity:1}
+.mb-v{position:absolute;left:-6px;right:-6px;bottom:var(--h);padding-bottom:8px;text-align:center;font-weight:800;font-size:clamp(11px,1.35cqw,20px);line-height:1;letter-spacing:-.02em;color:var(--bone);font-variant-numeric:tabular-nums;opacity:1;transition:opacity .5s ease;transition-delay:calc(var(--d,0ms) + 260ms)}
+.anim .slide:not(.w-active) .mb-v{opacity:0}
+.mb-bar.hi+.mb-v{color:var(--acid)}
+.mb-lab{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(8px,1.5cqw,22px);font-family:var(--font-mono);font-size:clamp(8px,.74cqw,10.5px);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:center;flex:none}
+.mb-lab b{display:block;color:var(--bone);font-weight:500}
+
+/* ============================================================
+   05 CLOCK
+   ============================================================ */
+.grid2{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(20px,3cqw,48px);flex:1;min-height:0;align-items:start;align-content:center;padding-top:clamp(10px,1.6cqw,24px)}
+.kv{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-strong)}
+.kv>div{padding:clamp(9px,1.2cqw,18px) clamp(8px,1.2cqw,18px) clamp(9px,1.2cqw,16px) 0;border-bottom:1px solid var(--line)}
+.kv>div:nth-child(even){padding-left:clamp(10px,1.4cqw,22px);border-left:1px solid var(--line)}
+.kv-k{display:block;font-family:var(--font-mono);font-size:clamp(7.5px,.66cqw,9.5px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.kv-v{display:block;font-weight:800;font-size:clamp(20px,2.5cqw,36px);line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.kv-v.acid{color:var(--acid)}
+.kv-s{display:block;font-family:var(--font-mono);font-size:clamp(7.5px,.62cqw,9px);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);line-height:1.5;margin-top:6px}
+
+/* ============================================================
+   06 REGISTERS
+   ============================================================ */
+.s6-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:clamp(8px,1.2cqw,18px);flex:none}
+.split{display:flex;gap:clamp(16px,2.4cqw,38px)}
+.split>div{min-width:0}
+.split .sp-n{display:block;font-weight:800;font-size:clamp(28px,3.9cqw,56px);line-height:.86;letter-spacing:-.045em;color:var(--acid);font-variant-numeric:tabular-nums}
+.split .sp-s{display:block;font-family:var(--font-mono);font-size:clamp(7.5px,.68cqw,9.5px);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:6px;line-height:1.5;max-width:20ch}
+.hist-wrap{flex:1;min-height:0;display:flex;align-items:center;padding:clamp(4px,.8cqw,12px) 0}
+.hist-wrap>*{width:100%}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.8cqw,28px);border-top:1px solid var(--line-strong);padding-top:clamp(9px,1.1cqw,15px);flex:none}
+.cd-k{display:block;font-family:var(--font-mono);font-size:clamp(7.5px,.64cqw,9px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.cd-v{display:block;font-weight:800;font-size:clamp(16px,2cqw,29px);line-height:1.02;letter-spacing:-.03em}
+.cd-v em{font-family:var(--font-serif);font-style:italic;color:var(--acid);font-weight:400;letter-spacing:-.01em}
+.cd-s{display:block;font-family:var(--font-mono);font-size:clamp(7.5px,.64cqw,9px);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);line-height:1.55;margin-top:5px}
+
+/* ============================================================
+   07 FIVE — bars (prototype s3)
+   ============================================================ */
+.s3-head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex:none}
+.s3-title{margin:clamp(8px,1cqw,14px) 0 0;font-size:clamp(34px,4.4cqw,64px);font-weight:800;line-height:.9;letter-spacing:-.04em;text-transform:uppercase;font-variation-settings:"wdth" 100,"opsz" 96}
+.s3-title em{display:block;font-family:var(--font-serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.015em;color:var(--acid);font-size:1.06em;line-height:.95}
+.s3-narr{flex:none;max-width:26%;text-align:right;font-size:clamp(16px,1.7cqw,24px)}
+.bars{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(6px,1cqw,14px) 0;min-height:0}
+.bar-row{display:grid;grid-template-columns:clamp(20px,2cqw,30px) clamp(120px,16.6cqw,240px) minmax(0,1fr) clamp(64px,6.2cqw,96px);align-items:center;gap:clamp(10px,1.6cqw,24px);padding:clamp(10px,1.35cqw,19px) 0;border-bottom:1px solid var(--line)}
+.bar-row:first-child{border-top:1px solid var(--line)}
+.b-rank{font-family:var(--font-mono);font-size:clamp(8px,.74cqw,10.5px);letter-spacing:.1em;color:var(--dim)}
+.b-word{font-weight:800;font-size:clamp(22px,2.62cqw,38px);line-height:.9;letter-spacing:-.035em;text-transform:lowercase;white-space:nowrap}
+.b-track{height:clamp(6px,.95cqw,13px);background:var(--track);overflow:hidden}
+.b-fill{display:block;height:100%;width:var(--w,100%);background:var(--acid);transform-origin:left;transition:transform var(--t-bar) var(--e-out);transition-delay:var(--d,0ms)}
+.anim .slide:not(.w-active) .b-fill{transform:scaleX(0)}
+.bar-row:not(:first-child) .b-fill{background:var(--bone);opacity:.82}
+.bar-row:not(:first-child) .b-count{color:var(--bone-2)}
+.b-count{font-weight:800;font-size:clamp(22px,2.4cqw,36px);line-height:1;letter-spacing:-.03em;text-align:right;color:var(--acid);font-variant-numeric:tabular-nums}
+.b-cnt{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.b-note{font-family:var(--font-mono);font-size:clamp(7px,.6cqw,8.5px);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+
+/* ============================================================
+   08 WORDS
+   ============================================================ */
+.words-top{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(20px,3.4cqw,52px);align-items:end;margin-top:clamp(10px,1.5cqw,22px);flex:none}
+.w-state .ws-k{display:block;font-family:var(--font-mono);font-size:clamp(8px,.72cqw,10px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
+.w-state .ws-w{display:block;font-weight:800;font-size:clamp(46px,7.4cqw,108px);line-height:.84;letter-spacing:-.05em;color:var(--acid);font-variation-settings:"wdth" 100,"opsz" 96}
+.w-state .ws-s{display:block;font-family:var(--font-mono);font-size:clamp(8px,.76cqw,11px);letter-spacing:.1em;text-transform:uppercase;color:var(--bone-2);line-height:1.6;margin-top:6px}
+.book{border-top:1px solid var(--line-strong);padding-top:clamp(10px,1.2cqw,16px)}
+.book .bk-k{display:block;font-family:var(--font-mono);font-size:clamp(8px,.72cqw,10px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.book .bk-t{display:block;font-weight:800;font-size:clamp(26px,3.6cqw,52px);line-height:.94;letter-spacing:-.04em;text-transform:uppercase;font-variation-settings:"wdth" 100,"opsz" 96}
+.book .bk-t em{font-family:var(--font-serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.015em;color:var(--acid);font-size:1.1em}
+.words-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(20px,3cqw,48px);flex:1;min-height:0;align-items:start;align-content:center;margin-top:clamp(10px,1.4cqw,22px)}
+.wtop{display:grid;grid-template-columns:1fr;margin-top:2px}
+.wtop .rcpt-row{padding:clamp(5px,.72cqw,10px) 0;font-size:clamp(9px,.84cqw,12px)}
+.wtop .rcpt-row span:first-child{color:var(--bone-2)}
+.wtop .rcpt-row b{font-variant-numeric:tabular-nums}
+.wtop .rcpt-row:first-child span:first-child{color:var(--acid)}
+
+/* ============================================================
+   09 VOICE
+   ============================================================ */
+.voice{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(20px,3.2cqw,52px);flex:1;min-height:0;align-items:center;align-content:center;padding-top:clamp(8px,1.2cqw,18px)}
+.v-rcpt{display:grid;grid-template-columns:1fr}
+.v-rcpt .rcpt-row{padding:clamp(12px,1.62cqw,24px) 0;font-size:clamp(10px,1.1cqw,16px)}
+.v-rcpt .rcpt-row b{font-variant-numeric:tabular-nums}
+.v-rcpt .rcpt-row i{font-family:var(--font-mono);font-size:.9em;color:var(--dim);letter-spacing:.06em}
+.v-joke{font-weight:800;font-size:clamp(30px,4.5cqw,66px);line-height:.94;letter-spacing:-.04em;font-variation-settings:"wdth" 100,"opsz" 96}
+.v-joke em{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--acid);letter-spacing:-.015em}
+
+/* ============================================================
+   10 VERBS
+   ============================================================ */
+.verbs{display:flex;flex-direction:column;flex:1;min-height:0;padding-top:clamp(8px,1.2cqw,18px);justify-content:center}
+.rates{border-top:1px solid var(--line-strong);padding-top:clamp(9px,1.1cqw,14px);flex:none}
+.rate-h{display:flex;justify-content:space-between;gap:14px;font-family:var(--font-mono);font-size:clamp(7.5px,.66cqw,9.5px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:clamp(8px,1cqw,14px)}
+.rate-h b{color:var(--bone);font-weight:500}
+.rate-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(8px,1.2cqw,20px)}
+.rt{min-width:0}
+.rt-k{display:block;font-family:var(--font-mono);font-size:clamp(8px,.72cqw,10px);letter-spacing:.1em;text-transform:uppercase;color:var(--bone-2);margin-bottom:5px}
+.rt-v{display:block;font-weight:800;font-size:clamp(16px,1.9cqw,27px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.rt-t{display:block;height:4px;background:var(--track);margin-top:7px;overflow:hidden}
+.rt-t i{display:block;height:100%;width:var(--w);background:var(--bone);opacity:.8;transform-origin:left;transition:transform .9s var(--e-out);transition-delay:var(--d,0ms)}
+.anim .slide:not(.w-active) .rt-t i{transform:scaleX(0)}
+.rt:first-child .rt-t i{background:var(--acid);opacity:1}
+
+/* ============================================================
+   11 DRIFT
+   ============================================================ */
+.drift{display:flex;flex-direction:column;flex:1;min-height:0;padding-top:clamp(8px,1.2cqw,18px);justify-content:center}
+.dr-head{display:grid;grid-template-columns:clamp(120px,15cqw,210px) minmax(0,1fr) clamp(96px,11cqw,160px);gap:clamp(12px,2cqw,28px);align-items:baseline;font-family:var(--font-mono);font-size:clamp(7.5px,.66cqw,9.5px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-bottom:8px}
+.dr-head .dr-lg{display:flex;gap:14px}
+.dr-head .dr-lg i{display:inline-flex;align-items:center;gap:6px}
+.dr-head .dr-lg s{display:inline-block;width:16px;height:4px;background:var(--dim);opacity:.55}
+.dr-head .dr-lg s.now{background:var(--acid);opacity:1}
+.dr-head .dr-r{text-align:right}
+.dr-row{display:grid;grid-template-columns:clamp(120px,15cqw,210px) minmax(0,1fr) clamp(96px,11cqw,160px);gap:clamp(12px,2cqw,28px);align-items:center;padding:clamp(10px,1.5cqw,22px) 0;border-top:1px solid var(--line)}
+.dr-k{font-family:var(--font-mono);font-size:clamp(8.5px,.78cqw,11px);letter-spacing:.1em;text-transform:uppercase;color:var(--bone);white-space:nowrap}
+.dr-k i{display:block;font-size:.85em;color:var(--dim);letter-spacing:.08em;margin-top:3px}
+.dr-bars{display:flex;flex-direction:column;gap:4px}
+.dr-b{display:block;height:clamp(4px,.5cqw,7px);width:var(--w);background:var(--dim);opacity:.6;transform-origin:left;transition:transform .9s var(--e-out);transition-delay:var(--d,0ms)}
+.dr-b.now{background:var(--acid);opacity:1}
+.anim .slide:not(.w-active) .dr-b{transform:scaleX(0)}
+.dr-v{display:flex;align-items:baseline;justify-content:flex-end;gap:7px;font-family:var(--font-display);font-weight:800;font-size:clamp(13px,1.5cqw,22px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dr-v s{font-family:var(--font-mono);font-weight:400;font-size:.6em;color:var(--dim);letter-spacing:0}
+.dr-v .to{color:var(--acid)}
+.dr-v .down .to{color:var(--bone)}
+
+/* ============================================================
+   12 DIMENSIONS
+   ============================================================ */
+.dims{display:flex;flex-direction:column;flex:1;min-height:0;padding-top:clamp(8px,1.2cqw,18px);justify-content:center}
+.dim-head{display:grid;grid-template-columns:clamp(78px,9cqw,132px) repeat(3,clamp(34px,3.8cqw,54px)) minmax(0,1fr);gap:clamp(6px,1cqw,14px);align-items:baseline;font-family:var(--font-mono);font-size:clamp(7.5px,.64cqw,9px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-bottom:8px}
+.dim-head span:nth-child(2),.dim-head span:nth-child(3),.dim-head span:nth-child(4){text-align:right}
+.dim-head span:nth-child(5){text-align:right}
+.dim-row{display:grid;grid-template-columns:clamp(78px,9cqw,132px) repeat(3,clamp(34px,3.8cqw,54px)) minmax(0,1fr);gap:clamp(6px,1cqw,14px);align-items:center;padding:clamp(10px,1.35cqw,20px) 0;border-top:1px solid var(--line)}
+.dim-k{font-family:var(--font-mono);font-size:clamp(8px,.76cqw,11px);letter-spacing:.1em;text-transform:uppercase;color:var(--bone-2);white-space:nowrap}
+.dim-n{font-family:var(--font-display);font-weight:800;font-size:clamp(13px,1.45cqw,21px);letter-spacing:-.02em;text-align:right;font-variant-numeric:tabular-nums;color:var(--bone-2)}
+.dim-n.q3{color:var(--bone)}
+.dim-n.q4{color:var(--bone)}
+.dim-row.hi .dim-k{color:var(--bone)}
+.dim-row.hi .dim-n.q4{color:var(--acid)}
+.dim-track{position:relative;height:clamp(18px,1.9cqw,28px)}
+.dim-rail{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.dim-seg{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--line-strong);transform-origin:left;transition:transform .8s var(--e-out);transition-delay:var(--d,0ms)}
+.dim-seg.s2{background:var(--dim)}
+.dim-row.hi .dim-seg.s2{background:var(--acid)}
+.anim .slide:not(.w-active) .dim-seg{transform:scaleX(0)}
+.dim-dot{position:absolute;top:50%;width:clamp(5px,.5cqw,7px);height:clamp(5px,.5cqw,7px);margin:-3px 0 0 -2.5px;border-radius:50%;background:var(--dim);transition:background .3s ease}
+.dim-dot.q4{background:var(--bone);width:clamp(7px,.66cqw,9px);height:clamp(7px,.66cqw,9px);margin:-4px 0 0 -3.5px}
+.dim-row.hi .dim-dot.q4{background:var(--acid);box-shadow:0 0 0 3px color-mix(in srgb, var(--acid) 16%, transparent)}
+
+/* ============================================================
+   13 PROJECTS
+   ============================================================ */
+.proj{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.58fr);gap:clamp(20px,3cqw,44px);flex:1;min-height:0;align-items:center;padding-top:clamp(6px,1cqw,14px)}
+.proj-r{min-width:0}
+.proj-r .pr-k{display:block;font-family:var(--font-mono);font-size:clamp(8px,.7cqw,10px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.proj-r .pr-big{display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:clamp(40px,5.6cqw,82px);line-height:.84;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.proj-r .pr-big em{font-family:var(--font-mono);font-style:normal;font-weight:400;font-size:.28em;color:var(--dim);letter-spacing:.06em}
+.proj-r .pr-big b{color:var(--acid);font-weight:800}
+.proj-r .pr-s{display:block;font-family:var(--font-mono);font-size:clamp(8px,.74cqw,10.5px);letter-spacing:.1em;text-transform:uppercase;color:var(--bone-2);line-height:1.6;margin-top:10px}
+
+/* ============================================================
+   14 MODELS
+   ============================================================ */
+.models{display:flex;flex-direction:column;flex:1;min-height:0;padding-top:clamp(6px,1cqw,14px);justify-content:center}
+.tl-wrap{flex:none;padding:clamp(4px,.8cqw,10px) 0 clamp(6px,1cqw,14px)}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-strong);padding-top:clamp(9px,1.1cqw,15px);flex:none}
+.mchips{display:grid;grid-template-columns:repeat(6,1fr);gap:4px clamp(8px,1.2cqw,18px);margin-top:clamp(10px,1.3cqw,18px);font-family:var(--font-mono);font-size:clamp(7px,.64cqw,9px);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);flex:none}
+.mchip{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.mchip b{color:var(--bone-2);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mchip span{flex:none;opacity:.85}
+.mchip.new b{color:var(--acid)}
+
+/* ============================================================
+   15 MACHINE
+   ============================================================ */
+.mach{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(12px,1.8cqw,26px);flex:1;align-content:stretch}
+.mcell{border-top:1px solid var(--line-strong);padding:clamp(9px,1.2cqw,17px) clamp(9px,1.3cqw,20px) clamp(9px,1.2cqw,17px);border-left:1px solid var(--line);min-width:0;display:flex;flex-direction:column;justify-content:center}
+.mcell:nth-child(4n+1){padding-left:0;border-left:0}
+.mk{display:block;font-family:var(--font-mono);font-size:clamp(7.5px,.66cqw,9.5px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.mv{display:block;font-weight:800;font-size:clamp(26px,4.1cqw,59px);line-height:.92;letter-spacing:-.045em;font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 100,"opsz" 96;white-space:nowrap}
+.mv small{font-family:var(--font-mono);font-weight:500;font-size:.3em;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;margin-left:.2em}
+.mv.acid{color:var(--acid)}
+.ms{display:block;font-family:var(--font-mono);font-size:clamp(7px,.62cqw,9px);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);line-height:1.55;margin-top:6px}
+.brain{display:grid;grid-template-columns:clamp(96px,10cqw,150px) repeat(3,1fr);gap:clamp(9px,1.3cqw,20px);align-items:center;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);padding:clamp(10px,1.3cqw,18px) 0;margin-top:clamp(8px,1cqw,14px);flex:none}
+.brain-k{font-family:var(--font-mono);font-size:clamp(7.5px,.66cqw,9.5px);letter-spacing:.14em;text-transform:uppercase;color:var(--acid);line-height:1.5}
+.brain-k i{display:block;color:var(--dim)}
+.spark{display:flex;align-items:flex-end;gap:2px;height:clamp(18px,2cqw,30px);margin-top:clamp(6px,.8cqw,10px)}
+.spark i{flex:1;background:var(--bone);opacity:.32;height:var(--h)}
+.spark i.now{background:var(--acid);opacity:1}
+.mach-notes{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-top:auto;padding-top:clamp(10px,1.2cqw,18px);flex:none}
+.mach-notes .note{font-family:var(--font-mono);font-size:clamp(7.5px,.66cqw,9.5px);letter-spacing:.12em;text-transform:uppercase;color:var(--bone-2);line-height:1.6;max-width:74ch}
+.mach-notes .note b{color:var(--acid);font-weight:500}
+
+/* ============================================================
+   16 PATTERNS
+   ============================================================ */
+.pat-lead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex:none}
+.pat-count{font-family:var(--font-mono);font-size:clamp(8px,.72cqw,10px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.pats{display:grid;gap:clamp(14px,2.2cqw,36px);flex:1;min-height:0;padding-top:clamp(8px,1.2cqw,18px)}
+.pats.two{grid-template-columns:1fr 1fr}
+.pats.three{grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.8cqw,28px)}
+.pat{position:relative;display:flex;flex-direction:column;justify-content:space-between;border-top:1px solid var(--line-strong);padding-top:clamp(9px,1.1cqw,15px);min-width:0;overflow:hidden}
+.pat>*{position:relative;z-index:1}
+.pat>.pat-wm{position:absolute;right:-.04em;bottom:-.16em;z-index:0;font-weight:800;font-size:15.5cqw;line-height:.7;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb, var(--bone) 13%, transparent);pointer-events:none}
+.pats.three>.pat>.pat-wm{font-size:9.4cqw;bottom:-.26em;-webkit-text-stroke:1.1px color-mix(in srgb, var(--bone) 10%, transparent)}
+.pat-top{display:flex;align-items:center;gap:10px;margin-bottom:clamp(8px,1.1cqw,14px)}
+.pat-i{font-family:var(--font-mono);font-weight:500;font-size:clamp(9px,.82cqw,12px);letter-spacing:.1em;color:var(--acid)}
+.pat-rule{flex:1;height:1px;background:var(--acid);transform-origin:left;transition:transform .9s var(--e-out);transition-delay:var(--d,0ms)}
+.anim .slide:not(.w-active) .pat-rule{transform:scaleX(0)}
+.pat-of{font-family:var(--font-mono);font-size:clamp(7.5px,.64cqw,9px);letter-spacing:.14em;color:var(--dim)}
+.pat-k{display:block;font-family:var(--font-mono);font-weight:500;font-size:clamp(8px,.72cqw,10.5px);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.pat-t{font-weight:800;font-size:clamp(23px,3.35cqw,48px);line-height:.95;letter-spacing:-.04em;margin-bottom:clamp(10px,1.3cqw,18px)}
+.pats.two .pat-t{font-size:clamp(26px,3.7cqw,53px)}
+.pats.three .pat-t{font-size:clamp(20px,2.45cqw,35px)}
+.pat-q{font-family:var(--font-serif);font-style:italic;font-size:clamp(16px,1.9cqw,28px);line-height:1.12;letter-spacing:-.01em;color:var(--bone);border-left:1px solid var(--acid);padding-left:clamp(9px,1.1cqw,15px);margin-bottom:8px}
+.pats.two .pat-q{font-size:clamp(18px,2.1cqw,30px);line-height:1.1}
+.pats.three .pat-q{font-size:clamp(14px,1.4cqw,21px)}
+.pat-n{display:block;font-family:var(--font-mono);font-size:clamp(7px,.62cqw,9px);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:clamp(9px,1.2cqw,16px);padding-left:clamp(10px,1.2cqw,16px)}
+.pat-b{font-size:clamp(12px,1.08cqw,15.5px);line-height:1.55;color:var(--bone-2);margin-bottom:clamp(9px,1.2cqw,16px);max-width:54ch}
+.pat-sig{display:flex;flex-wrap:wrap;gap:4px 10px;border-top:1px solid var(--line);padding-top:9px;font-family:var(--font-mono);font-size:clamp(7px,.64cqw,9px);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);line-height:1.55;max-width:60ch}
+.pat-sig b{color:var(--bone-2);font-weight:500}
+.pats.two .pat-b{font-size:clamp(12.5px,1.16cqw,16.7px)}
+.pats.three .pat-b{font-size:clamp(11.5px,.98cqw,14.2px)}
+.pat-slug{margin-top:9px;font-family:var(--font-mono);font-size:clamp(6.5px,.58cqw,8.5px);letter-spacing:.1em;text-transform:lowercase;color:var(--dim);opacity:.8;overflow-wrap:anywhere;border-top:1px solid var(--line);padding-top:7px}
+.pat-slug b{color:var(--bone-2);font-weight:400}
+.pat-close{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-top:clamp(10px,1.4cqw,18px)}
+.pat-close .pc{font-family:var(--font-serif);font-style:italic;font-size:clamp(17px,1.9cqw,28px);color:var(--acid);letter-spacing:-.01em}
+.pat-close .pm{font-family:var(--font-mono);font-size:clamp(7.5px,.64cqw,9px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+.copybox{position:fixed;right:20px;bottom:20px;z-index:240;width:min(560px,92vw);max-height:62vh;background:var(--ink-2);border:1px solid var(--line-strong);border-radius:var(--r1);padding:12px 14px 14px;display:flex;flex-direction:column;gap:9px;box-shadow:0 30px 70px -30px rgba(0,0,0,.9)}
+.copybox-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--acid)}
+.copybox-head button{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:var(--r1);padding:5px 8px}
+.copybox-head button:hover{color:var(--acid);border-color:var(--acid)}
+.copybox textarea{flex:1;min-height:120px;width:100%;resize:vertical;background:var(--ink);color:var(--bone-2);border:1px solid var(--line);border-radius:var(--r1);padding:10px;font-family:var(--font-mono);font-size:10px;line-height:1.6;letter-spacing:.02em}
+
+/* ============================================================
+   17 VERDICT (prototype s5)
+   ============================================================ */
+.s5-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:clamp(24px,3.4cqw,52px);flex:1;min-height:0;align-items:center}
+.p-left{position:relative;min-width:0;padding-right:clamp(0px,1cqw,16px)}
+.p-kicker{display:flex;align-items:center;gap:16px;margin-bottom:clamp(8px,1.1cqw,16px)}
+.p-title{margin:0;font-weight:800;text-transform:uppercase}
+.p-title .p-the{display:block;font-family:var(--font-serif);font-style:italic;font-weight:400;text-transform:none;color:var(--acid);font-size:clamp(40px,6.6cqw,95px);line-height:.8;letter-spacing:-.02em;margin-left:-.03em}
+.p-title .p-commander{display:block;font-size:clamp(38px,6.5cqw,94px);line-height:.86;letter-spacing:-.045em;font-variation-settings:"wdth" 100,"opsz" 96;margin-top:.02em}
+.p-reason{margin:clamp(10px,1.3cqw,18px) 0 clamp(10px,1.2cqw,16px);font-family:var(--font-serif);font-style:italic;font-size:clamp(15px,1.7cqw,25px);line-height:1.14;color:var(--bone);max-width:36ch}
+.p-reason b{font-family:var(--font-display);font-style:normal;font-weight:700;color:var(--acid);letter-spacing:-.01em;white-space:nowrap}
+.p-receipt{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(16px,2.4cqw,36px)}
+.p-receipt .rcpt-row{padding:clamp(4px,.52cqw,8px) 0;font-size:clamp(8px,.74cqw,11px);letter-spacing:.1em;gap:6px}
+.p-receipt .rcpt-row b{font-variant-numeric:tabular-nums}
+.p-receipt .rcpt-row:first-child b{color:var(--acid)}
+.p-decmode{font-family:var(--font-mono);font-size:clamp(7.5px,.68cqw,9.5px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:clamp(8px,1cqw,14px) 0 0}
+.p-decmode b{color:var(--bone);font-weight:500}
+.p-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px 10px;margin-top:clamp(12px,1.6cqw,22px)}
+.p-actions .btn{padding:clamp(10px,1cqw,14px) clamp(13px,1.4cqw,19px);font-size:clamp(8.5px,.78cqw,11px)}
+.p-note{font-family:var(--font-mono);font-size:clamp(7.5px,.64cqw,9px);letter-spacing:.12em;text-transform:uppercase;color:var(--acid);margin:clamp(8px,1cqw,14px) 0 0;min-height:1.2em}
+.share-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.share-cap{width:100%;display:flex;justify-content:space-between;gap:12px;font-family:var(--font-mono);font-size:clamp(8px,.68cqw,9.5px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.share-cap b{color:var(--acid);font-weight:500}
+.share-card{position:relative;width:clamp(210px,21.4cqw,308px);aspect-ratio:9/16;background:#0D0F0A;border:1px solid color-mix(in srgb, var(--acid) 55%, transparent);border-radius:4px;container-type:inline-size;container-name:card;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);transform:rotate(1.2deg)}
+.share-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--acid);z-index:3}
+.share-inner{position:absolute;inset:0;display:flex;flex-direction:column;padding:5.4cqw 5.6cqw 5.2cqw;overflow:hidden}
+.share-inner::after{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:180px 180px;opacity:.12;mix-blend-mode:overlay;pointer-events:none}
+.sc-top{display:flex;justify-content:space-between;gap:6px;font-family:var(--font-mono);font-weight:500;font-size:2.9cqw;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);position:relative;z-index:1}
+.sc-top b{color:var(--bone);font-weight:500}
+.sc-kick{margin-top:7.6cqw;font-family:var(--font-mono);font-weight:500;font-size:2.85cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--acid);position:relative;z-index:1;line-height:1.4}
+.sc-title{margin:2.2cqw 0 0;font-weight:800;text-transform:uppercase;position:relative;z-index:1}
+.sc-the{display:block;font-family:var(--font-mono);font-weight:500;font-size:3.4cqw;letter-spacing:.22em;color:var(--dim)}
+.sc-commander{display:block;font-size:12.6cqw;line-height:.86;letter-spacing:-.045em;font-variation-settings:"wdth" 100,"opsz" 96}
+.sc-reason{margin:4.4cqw 0 0;font-family:var(--font-serif);font-style:italic;font-size:4.2cqw;line-height:1.12;color:var(--bone);position:relative;z-index:1}
+.sc-reason b{font-family:var(--font-display);font-style:normal;font-weight:700;color:var(--acid)}
+.sc-mid{margin-top:5cqw;border-top:1px solid color-mix(in srgb, var(--bone) 22%, transparent);position:relative;z-index:1}
+.sc-mid div{display:flex;justify-content:space-between;gap:6px;align-items:baseline;padding:1.7cqw 0;border-bottom:1px solid color-mix(in srgb, var(--bone) 14%, transparent);font-family:var(--font-mono);font-size:2.75cqw;letter-spacing:.08em;text-transform:uppercase}
+.sc-mid span{color:var(--dim)}
+.sc-mid b{color:var(--bone);font-weight:500}
+.sc-stats{display:grid;grid-template-columns:1fr 1fr;margin-top:auto;border-top:1px solid color-mix(in srgb, var(--bone) 22%, transparent);position:relative;z-index:1}
+.sc-stat{padding:3.6cqw 0 3.2cqw;border-bottom:1px solid color-mix(in srgb, var(--bone) 22%, transparent)}
+.sc-stat:nth-child(odd){border-right:1px solid color-mix(in srgb, var(--bone) 22%, transparent);padding-right:3cqw}
+.sc-stat:nth-child(even){padding-left:3.4cqw}
+.sc-stat b{display:block;font-weight:800;font-size:8.2cqw;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.sc-stat span{display:block;margin-top:1.3cqw;font-family:var(--font-mono);font-size:2.55cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.sc-bottom{padding-top:3.2cqw;position:relative;z-index:1}
+.sc-bottom .sc-line{font-family:var(--font-serif);font-style:italic;font-size:4.3cqw;line-height:1.05;color:var(--acid);margin-bottom:2cqw}
+.sc-bottom .sc-handle{display:flex;justify-content:space-between;gap:8px;font-family:var(--font-mono);font-weight:500;font-size:2.45cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.sc-bottom .sc-handle b{color:var(--bone);font-weight:500}
+
+/* ============================================================
+   18 LEASH
+   ============================================================ */
+.leash{display:flex;flex-direction:column;flex:1;min-height:0;padding-top:clamp(8px,1.2cqw,18px)}
+.leash .leash-top{flex:1;align-items:center}
+.leash-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,2.6cqw,40px);align-items:start;flex:none}
+.leash-term{border:1px solid var(--line-strong);border-radius:var(--r1);background:var(--ink-2);overflow:hidden}
+.leash-term .term-line{white-space:normal;font-size:clamp(11px,1.02cqw,15px);line-height:1.55;font-weight:400;min-height:3.2em}
+.leash-term .term-line .chev{float:left}
+.leash-narr{display:flex;flex-direction:column;gap:clamp(10px,1.2cqw,18px);align-items:flex-start}
+.leash-close{margin-top:auto;border-top:1px solid var(--line-strong);padding-top:clamp(12px,1.6cqw,24px);flex:none}
+.lc-t{font-weight:800;font-size:clamp(26px,3.6cqw,52px);line-height:.96;letter-spacing:-.04em;font-variation-settings:"wdth" 100,"opsz" 96}
+.lc-t em{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--acid);letter-spacing:-.015em}
+.lc-s{display:block;font-family:var(--font-mono);font-size:clamp(8px,.78cqw,11px);letter-spacing:.14em;text-transform:uppercase;color:var(--bone-2);margin-top:clamp(8px,1cqw,14px)}
+.leash-acts{display:flex;flex-wrap:wrap;align-items:center;gap:9px 10px;margin-top:clamp(12px,1.5cqw,22px)}
+.colophon{font-family:var(--font-mono);font-size:clamp(7px,.6cqw,8.5px);line-height:1.7;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:clamp(10px,1.4cqw,20px);max-width:150ch}
+.colophon b{color:var(--bone-2);font-weight:500}
+
+/* ============================================================
+   MOBILE — container query reflow (slide container)
+   ============================================================ */
+@container slide (max-width:760px){
+  .slide-head{grid-template-columns:1fr auto;padding-bottom:11px}
+  .slide-head .s-meta{display:none}
+  .slide-foot{grid-template-columns:auto 1fr auto;gap:10px;padding-top:11px}
+  .s-body{padding-top:14px}
+  .lead{flex-direction:column;gap:10px}
+  .lead .narrator{flex:none;text-align:left;max-width:none}
+  .narrator{font-size:20px;line-height:1.12}
+  .footnote{font-size:8px;letter-spacing:.08em}
+  .foot-row{flex-direction:column;align-items:stretch;gap:10px}
+  .cta{justify-content:flex-start}
+  .btn{font-size:9.5px;padding:12px 14px}
+  .panel-head{flex-wrap:wrap;row-gap:4px;column-gap:10px}
+  .proj .panel-head span:last-child{display:none}
+
+  /* s1 */
+  .s1-kicker .mono-dim{display:none}
+  .s1-title{font-size:20.4cqw;margin:auto 0;line-height:.8}
+  .s1-title .t-l2{color:var(--bone);-webkit-text-stroke:0}
+  .s1-title .t-yr{display:block;font-size:1.1em;margin:6px 0 0 -.02em;top:0;line-height:.8}
+  .s1-foot{flex-direction:column;align-items:stretch;gap:16px}
+  .terminal{flex:none;width:100%}
+  .term-bar span:last-child{display:none}
+  .term-line{font-size:15px;padding-top:13px}
+  .s1-narr{flex:none;gap:8px}
+  .s1-narr .mono-dim{font-size:9px}
+
+  /* s2 */
+  .s2-hero{padding:10px 0}
+  .s2-num{font-size:38cqw;letter-spacing:-.055em}
+  .s2-unit{margin-top:8px;font-size:10px}
+  .s2-receipt{grid-template-columns:1fr 1fr;row-gap:14px;margin-top:14px}
+  .rr{padding:0 0 0 12px}
+  .rr:nth-child(odd){padding-left:0;border-left:0}
+  .rr-k{font-size:8px;letter-spacing:.1em;margin-bottom:5px}
+  .rr-v{font-size:23px}
+  .s2-micro{flex-direction:column;align-items:stretch;gap:8px}
+  .s2-micro .cta{justify-content:flex-start}
+
+  /* s3 */
+  .hm{gap:5px;margin-top:8px}
+  .hm-cells{gap:1.5px}
+  .hm-lab{flex-direction:column;gap:0;font-size:8px;letter-spacing:.04em}
+  .hm-lab b{font-size:8.5px}
+  .hm-legend{font-size:7.5px;gap:5px 10px}
+  .stats4{grid-template-columns:1fr 1fr;row-gap:12px;margin-top:8px}
+  .st{padding:0 0 0 12px}
+  .st:nth-child(odd){padding-left:0;border-left:0}
+  .st-v{font-size:19px}
+
+  /* s4 */
+  .s4-top{flex-direction:column;align-items:flex-start;gap:10px}
+  .s4-pct{font-size:64px}
+  .mbars{padding-top:12px}
+  .mb-plot,.mb-lab{gap:6px}
+  .mb-v{font-size:10px;padding-bottom:5px;left:-8px;right:-8px}
+  .mb-lab{font-size:7.5px;letter-spacing:.04em}
+  .mb-lab span{display:none}
+
+  /* s5 */
+  .grid2{grid-template-columns:1fr;gap:12px;align-items:start;padding-top:6px}
+  .kv-v{font-size:24px}
+
+  /* s6 */
+  .s6-top{flex-direction:column;align-items:flex-start;gap:10px}
+  .split .sp-n{font-size:36px}
+  .cards3{grid-template-columns:1fr;gap:9px}
+  .cd-v{font-size:17px}
+  .cd-s{margin-top:3px}
+
+  /* s7 */
+  .s3-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .s3-title{font-size:11cqw}
+  .s3-narr{max-width:none;text-align:left}
+  .bar-row{grid-template-columns:20px 1fr auto;grid-template-areas:"rank word count" ". track track";gap:7px 9px;padding:12px 0}
+  .b-rank{grid-area:rank}
+  .b-word{grid-area:word;font-size:29px}
+  .b-track{grid-area:track;height:8px}
+  .b-cnt{grid-area:count}
+  .b-count{font-size:26px}
+
+  /* s8 */
+  .words-top{grid-template-columns:1fr;gap:14px;align-items:start}
+  .words-grid{grid-template-columns:1fr;gap:14px;align-items:start}
+  .w-state .ws-w{font-size:24cqw}
+  .book{margin-top:12px}
+  .book .bk-t{font-size:26px}
+
+  /* s9 */
+  .voice{grid-template-columns:1fr;gap:16px;align-items:start}
+  .v-rcpt .rcpt-row{padding:8px 0;font-size:9.5px}
+  .v-joke{font-size:29px}
+
+  /* s10 */
+  .rate-grid{grid-template-columns:repeat(4,1fr);row-gap:12px}
+  .rt-v{font-size:20px}
+
+  /* s11 */
+  .drift{justify-content:flex-start}
+  .dr-head,.dr-row{grid-template-columns:minmax(0,1fr) clamp(84px,26cqw,110px);gap:10px}
+  .dr-head .dr-lg,.dr-bars{display:none}
+  .dr-row{grid-template-areas:"k v";padding:9px 0}
+  .dr-k{grid-area:k;white-space:normal}
+  .dr-v{grid-area:v}
+  .dr-head{grid-template-columns:1fr auto}
+  .dr-head .dr-r{text-align:right}
+
+  /* s12 */
+  .dim-head,.dim-row{grid-template-columns:clamp(70px,20cqw,92px) repeat(3,26px) minmax(40px,1fr);gap:6px}
+  .dim-n{font-size:14px}
+  .dim-k{font-size:9px}
+
+  /* s13 */
+  .proj{grid-template-columns:1fr;gap:12px;align-items:start}
+  .proj-r .pr-big{font-size:44px}
+
+  /* s14 */
+  .stats3{grid-template-columns:1fr;gap:8px}
+  .stats3 .st{padding:0;border-left:0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .stats3 .st-k{margin:0}
+  .stats3 .st-s{display:none}
+  .mchips{grid-template-columns:1fr 1fr;font-size:7.5px}
+
+  /* s15 */
+  .mach{grid-template-columns:1fr 1fr}
+  .mcell{padding:8px 0 8px 12px}
+  .mcell:nth-child(4n+1){padding-left:12px;border-left:1px solid var(--line)}
+  .mcell:nth-child(odd){padding-left:0;border-left:0}
+  .mv{font-size:29px}
+  .brain{grid-template-columns:1fr;gap:6px;padding:9px 0}
+  .brain .bk-spark{display:none}
+  .mach-notes{flex-direction:column;align-items:stretch;gap:10px}
+
+  /* s16 */
+  .pats.two,.pats.three{grid-template-columns:1fr;gap:16px}
+  .pat-t,.pats.three .pat-t{font-size:25px}
+  .pat-q,.pats.three .pat-q{font-size:18px}
+  .pat-b,.pats.three .pat-b{font-size:12.5px}
+  .pat-close{flex-direction:column;gap:8px;align-items:flex-start}
+
+  /* s17 */
+  .s5-grid{grid-template-columns:1fr;gap:22px;align-items:start;padding-top:6px}
+  .p-left{padding-right:0}
+  .p-title .p-the{font-size:20cqw}
+  .p-title .p-commander{font-size:15.5cqw}
+  .p-reason{font-size:17px;max-width:none}
+  .p-actions .btn{flex:1}
+  .share-card{width:min(66cqw,286px);transform:none}
+  .share-wrap{gap:10px}
+
+  /* s18 */
+  .leash-top{grid-template-columns:1fr;gap:14px}
+  .leash-term .term-line{font-size:11.5px;line-height:1.5}
+  .lc-t{font-size:27px}
+}
+@media (max-width:760px){
+  .slide{padding:16px 20px 12px;height:auto;min-height:100svh;min-height:100dvh}
+  .w-deck{scroll-snap-type:y proximity}
+  .w-rail{display:none}
+  .dots{display:none}
+  .slide-foot{grid-template-columns:1fr auto}
+}
+@media (max-height:800px) and (min-width:761px){
+  .slide{padding-top:24px;padding-bottom:16px}
+  .s2-num{font-size:24cqw}
+  .s1-title{font-size:13.4cqw}
+}
+@media (prefers-reduced-motion:reduce){
+  [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+  .b-fill,.m-bar,.mb-bar,.pat-rule,.rt-t i,.dr-b,.dim-seg{transform:none!important;transition:none!important}
+  .cell{transition:none!important}
+  .mb-v{transition:none!important}
+  .cursor{animation:none}
+  .btn,.replay{transition:none}
+}
+@media print{
+  .slide{height:100vh;page-break-after:always}
+  .w-rail,.grain{display:none}
+}
+/* ============================================================
+   THEME SWITCHER (Omarchy themes)
+   ============================================================ */
+.theme-open{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);color:var(--dim);padding:4px 7px;cursor:pointer}
+.theme-open:hover{color:var(--bone);border-color:var(--line-strong)}
+.theme-open .th-dot{width:7px;height:7px;border-radius:50%;background:var(--acid);display:inline-block;flex:none}
+.th-overlay{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.76);display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px 16px}
+.th-panel{width:min(860px,100%);max-height:86vh;display:flex;flex-direction:column;background:var(--ink-2);border:1px solid var(--line-strong);border-radius:6px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.65)}
+.th-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.th-head b{color:var(--bone);font-weight:500}
+.th-search{flex:1;min-width:0;background:var(--ink);border:1px solid var(--line);color:var(--bone);padding:9px 10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;border-radius:2px;outline:none}
+.th-search:focus{border-color:var(--acid)}
+.th-close{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);padding:6px 9px;border-radius:2px}
+.th-close:hover{color:var(--bone);border-color:var(--line-strong)}
+.th-list{overflow:auto;padding:4px 8px 14px;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.th-sec{padding:14px 10px 6px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.th-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 10px;border-radius:3px;border:1px solid transparent;cursor:pointer}
+.th-item:hover,.th-item:focus-visible{background:var(--ink-3);border-color:var(--line-strong);outline:none}
+.th-item[aria-pressed="true"]{border-color:var(--acid)}
+.th-swatches{display:flex;border-radius:3px;overflow:hidden;flex:none;border:1px solid var(--line)}
+.th-swatches i{display:block;width:18px;height:22px}
+.th-name{font-weight:700;font-size:15px;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th-credit{margin-left:auto;font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.th-foot{padding:10px 16px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+@media (max-width:760px){.theme-open .th-txt{display:none}.theme-open{padding:5px 6px}.th-overlay{padding:3vh 8px 8px}.th-panel{max-height:92vh}.th-credit{display:none}.th-item .th-name{font-size:14px}.th-item .th-swatches i{width:13px;height:18px}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<main id="deck">
+
+<!-- ================= 01 · COLD OPEN ================= -->
+<section class="slide s-cover" data-chapter="cover" data-title="Cold open" aria-label="Cold open">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>01 / 20</b></span></header>
+  <div class="s-body s1-body">
+    <div class="s1-kicker">
+      <span class="kicker"><i class="k-dot"></i>16 apr 2026 · 19:33</span>
+      <span class="mono-dim">↓ scroll</span>
+    </div>
+    <h1 class="s1-title">
+      <span class="t-l1">Prompt</span>
+      <span class="t-l2">Wrapped <em class="t-yr">2026</em></span>
+    </h1>
+    <div class="s1-foot">
+      <div class="terminal" data-reveal>
+        <div class="term-bar"><span>tty s001 — session 001</span><span>hermes · gbrain · 16.04.26 19:33</span></div>
+        <div class="term-line"><span class="chev">&gt;</span><span id="typed" data-typed data-text="Hi hermes are you there?" data-speed="42">Hi hermes are you there?</span><span class="cursor" aria-hidden="true"></span></div>
+        <div class="term-meta">5 words · 24 characters · prompt 1 of 5,733</div>
+      </div>
+      <div class="s1-narr">
+        <p class="narrator" data-reveal>You typed one line. The agent answered. Then you gave it a year of prompts.</p>
+        <span class="mono-dim" data-reveal>5,733 prompts later: here is the log.</span>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">01 — Cold open</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 02 · THE TOTAL ================= -->
+<section class="slide" data-chapter="total" data-title="The total" aria-label="The total">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>02 / 20</b></span></header>
+  <div class="s-body">
+    <div class="lead">
+      <span class="kicker"><i class="k-dot"></i>The total</span>
+      <p class="narrator">435,070 words of instructions, typed one prompt at a time.</p>
+    </div>
+    <div class="s2-hero">
+      <span class="s2-num count" data-countup="5733">0</span>
+      <span class="s2-unit">prompts to TARS</span>
+    </div>
+    <div class="s2-receipt">
+      <div class="rr"><span class="rr-k">Words</span><span class="rr-v count" data-countup="435070">0</span></div>
+      <div class="rr"><span class="rr-k">Sessions</span><span class="rr-v count" data-countup="1001">0</span></div>
+      <div class="rr"><span class="rr-k">Days with a prompt</span><span class="rr-v count" data-countup="222">0</span></div>
+      <div class="rr"><span class="rr-k">Characters typed</span><span class="rr-v count" data-countup="3196882">0</span></div>
+    </div>
+    <div class="s2-micro">
+      <span class="mono">16 apr → 24 dec 2026 · mean <b>75.9</b> words · median <b>18</b><br>at 90k words a novel — 435,070 ÷ 90,000 ≈ 4.8</span>
+      <span class="cta"><button class="btn btn-ghost" type="button" data-share="total">Share card →</button></span>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">02 — The total</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 03 · THE YEAR ================= -->
+<section class="slide" data-chapter="year" data-title="The year, day by day" aria-label="The year, day by day">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>03 / 20</b></span></header>
+  <div class="s-body">
+    <div class="lead">
+      <span class="kicker"><i class="k-dot"></i>The year, day by day</span>
+      <p class="narrator">May to July runs without a break. Then October stops for 18 days.</p>
+    </div>
+    <div class="hm" id="hm" role="img" aria-label="Month barcode heatmap of prompts per day, April to December 2026; peak 30 June with 136 prompts; 1–18 October missing."></div>
+    <div class="hm-legend">
+      <i><span class="lg" style="--o:1"></span><span class="lg" style="--o:.72"></span><span class="lg" style="--o:.46"></span><span class="lg" style="--o:.24"></span> 0 → 136 prompts a day</i>
+      <i><span class="lg hollow"></span> no prompts</i>
+      <i><span class="lg ring"></span> <b>30 jun · 136</b></i>
+      <i><span class="lg hollow" style="box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--signal) 55%, transparent)"></span> 1–18 oct: no source rows</i>
+    </div>
+    <div class="stats4">
+      <div class="st"><span class="st-k">Peak day</span><span class="st-v">30 JUN · 136</span><span class="st-s">median day: 20</span></div>
+      <div class="st"><span class="st-k">Longest run</span><span class="st-v">61 DAYS</span><span class="st-s">4 May → 3 Jul</span></div>
+      <div class="st"><span class="st-k">Longest gap</span><span class="st-v">18 DAYS</span><span class="st-s">1–18 Oct</span></div>
+      <div class="st"><span class="st-k">Active days</span><span class="st-v count" data-countup="222">0</span><span class="st-s">of 253 in span</span></div>
+    </div>
+    <p class="footnote">1–18 Oct has no source rows. The gap is drawn, not hidden.</p>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">03 — The year, day by day</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 04 · THE SHAPE ================= -->
+<section class="slide" data-chapter="shape" data-title="The shape of the year" aria-label="The shape of the year">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>04 / 20</b></span></header>
+  <div class="s-body">
+    <div class="lead">
+      <span class="kicker"><i class="k-dot"></i>The shape of the year</span>
+      <p class="narrator">Two months carry almost half of the year.</p>
+    </div>
+    <div class="s4-top">
+      <div class="s4-hero">
+        <span class="s4-pct count" data-countup="42.8" data-decimals="1" data-suffix="%">0</span>
+        <span class="s4-cap">of prompts landed in June + July<br><b>2,451 of 5,733</b></span>
+      </div>
+    </div>
+    <div class="mbars" id="mbars" role="img" aria-label="Monthly prompt counts, April to December 2026: 481, 468, 1,170, 1,281, 684, 398, 314, 501, 436."></div>
+    <div class="foot-row">
+      <p class="footnote">Counts are human prompts in the data set. October is low: 1–18 Oct is missing.</p>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">04 — The shape of the year</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 05 · THE CLOCK ================= -->
+<section class="slide" data-chapter="clock" data-title="The clock" aria-label="The clock">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>05 / 20</b></span></header>
+  <div class="s-body">
+    <div class="lead">
+      <span class="kicker"><i class="k-dot"></i>The clock</span>
+      <p class="narrator">Peak hour 11:00. Peak weekday Sunday. No 03:00 sessions.</p>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="panel-head"><span>Prompts by hour · 24h</span><span><b>peak 11:00</b></span></div>
+        <div id="ch-dial"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>When you prompt</span><span><b>1,084 exact turns</b></span></div>
+        <div class="kv">
+          <div><span class="kv-k">Peak hour</span><span class="kv-v acid">11:00</span><span class="kv-s">exact-timestamp prompts, Oct–Dec</span></div>
+          <div><span class="kv-k">22:00–05:00</span><span class="kv-v">0.2%</span><span class="kv-s">of exact prompts · 1.2% across all</span></div>
+          <div><span class="kv-k">Peak weekday</span><span class="kv-v">SUNDAY</span><span class="kv-s">1,007 prompts</span></div>
+          <div><span class="kv-k">Weekends</span><span class="kv-v">31.8%</span><span class="kv-s">Sat + Sun, all 5,733 prompts</span></div>
+        </div>
+        <div class="foot-row">
+          <p class="footnote">Hourly shape uses the 1,084 prompts with exact per-turn timestamps (Oct–Dec). Earlier turns carry session-start time. Weekday / weekend use all 5,733 prompts: on exact timestamps the peak weekday is Saturday (259), Sunday 173.</p>
+          <span class="cta" style="padding-left:16px"><button class="btn btn-ghost" type="button" data-share="clock">Share card →</button></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">05 — The clock</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 06 · TWO REGISTERS ================= -->
+<section class="slide" data-chapter="registers" data-title="Two registers" aria-label="Two registers">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>06 / 20</b></span></header>
+  <div class="s-body">
+    <div class="lead">
+      <span class="kicker"><i class="k-dot"></i>Two registers</span>
+      <p class="narrator">Half command log, half book. You send <b>“continue”</b> 126 times, then a 13,740-word brief.</p>
+    </div>
+    <div class="s6-top">
+      <div class="split">
+        <div><span class="sp-n count" data-countup="34.1" data-decimals="1" data-suffix="%">0</span><span class="sp-s">of prompts are 10 words or fewer</span></div>
+        <div><span class="sp-n count" data-countup="11.2" data-decimals="1" data-suffix="%">0</span><span class="sp-s">are 100+ words</span></div>
+      </div>
+    </div>
+    <div class="hist-wrap"><div>
+      <div class="panel-head"><span>Prompt length · words per prompt</span><span><b>5,733 prompts</b></span></div>
+      <div id="ch-hist"></div>
+    </div></div>
+    <div class="cards3">
+      <div><span class="cd-k">Most repeated prompt</span><span class="cd-v"><em>“continue”</em></span><span class="cd-s">126× verbatim</span></div>
+      <div><span class="cd-k">Pure go-signals</span><span class="cd-v"><span class="count" data-countup="229">0</span> prompts</span><span class="cd-s">continue · go · yes · do it · ok · run it</span></div>
+      <div><span class="cd-k">Longest brief</span><span class="cd-v"><span class="count" data-countup="13740">0</span> words</span><span class="cd-s">31 Oct 2026</span></div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">06 — Two registers</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 07 · FIVE TELLS ================= -->
+<section class="slide" data-chapter="five" data-title="Five phrases" aria-label="Five phrases">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>07 / 20</b></span></header>
+  <div class="s-body">
+    <div class="s3-head">
+      <div>
+        <span class="kicker"><i class="k-dot"></i>Five phrases</span>
+        <h2 class="s3-title">Five phrases, all <em>yours</em></h2>
+      </div>
+      <p class="narrator s3-narr">You rarely say “please”. You say “let's”.</p>
+    </div>
+    <div class="bars">
+      <div class="bar-row" style="--d:0ms"><span class="b-rank">01</span><span class="b-word">let's / lets</span><span class="b-track"><i class="b-fill" style="--w:100%;--d:0ms"></i></span><span class="b-cnt"><span class="b-count count" data-countup="851" data-delay="60">0</span><span class="b-note">14.8 / 100 prompts</span></span></div>
+      <div class="bar-row" style="--d:90ms"><span class="b-rank">02</span><span class="b-word">just</span><span class="b-track"><i class="b-fill" style="--w:66.9%;--d:90ms"></i></span><span class="b-cnt"><span class="b-count count" data-countup="569" data-delay="150">0</span></span></div>
+      <div class="bar-row" style="--d:180ms"><span class="b-rank">03</span><span class="b-word">no</span><span class="b-track"><i class="b-fill" style="--w:51.0%;--d:180ms"></i></span><span class="b-cnt"><span class="b-count count" data-countup="434" data-delay="240">0</span></span></div>
+      <div class="bar-row" style="--d:270ms"><span class="b-rank">04</span><span class="b-word">build</span><span class="b-track"><i class="b-fill" style="--w:44.1%;--d:270ms"></i></span><span class="b-cnt"><span class="b-count count" data-countup="375" data-delay="330">0</span></span></div>
+      <div class="bar-row" style="--d:360ms"><span class="b-rank">05</span><span class="b-word">make sure</span><span class="b-track"><i class="b-fill" style="--w:9.5%;--d:360ms"></i></span><span class="b-cnt"><span class="b-count count" data-countup="81" data-delay="420">0</span></span></div>
+    </div>
+    <div class="foot-row">
+      <p class="footnote">Curated list, not a ranking. “how” (526 prompts) and “still” (442) occur more often. “make sure” is here by choice. Counts = prompts that contain the word or phrase; let's + lets combined. Bars scaled to 851.</p>
+      <span class="cta"><button class="btn btn-ghost" type="button" data-share="five">Share card →</button></span>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">07 — Five phrases</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 08 · THE WORDS ================= -->
+<section class="slide" data-chapter="words" data-title="The words" aria-label="The words">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>08 / 20</b></span></header>
+  <div class="s-body">
+    <div class="lead">
+      <span class="kicker"><i class="k-dot"></i>The words</span>
+      <p class="narrator">Punctuation optional. Lower case by default.</p>
+    </div>
+    <div class="words-top">
+      <div class="w-state">
+        <span class="ws-k">Your year in one word</span>
+        <span class="ws-w">LETS</span>
+        <span class="ws-s">725 prompts used “lets” (12.6 per 100). 338 started with it.</span>
+      </div>
+      <div class="book">
+        <span class="bk-k">Your 2026 with TARS, as a book:</span>
+        <span class="bk-t">The Leash <em>and the Loop</em></span>
+      </div>
+    </div>
+    <div class="words-grid">
+      <div class="panel">
+        <div class="panel-head"><span>Most-used words · 40</span><span>size = distinct prose prompts (4,775)</span></div>
+        <div id="ch-cloud"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>Top 10 by prompts</span><span>turns · 4,775 prose prompts</span></div>
+        <div class="wtop" id="wtop"></div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">08 — The words</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 09 · HOW YOU SPEAK ================= -->
+<section class="slide" data-chapter="voice" data-title="How you speak" aria-label="How you speak">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>09 / 20</b></span></header>
+  <div class="s-body">
+    <div class="lead">
+      <span class="kicker"><i class="k-dot"></i>How you speak</span>
+      <p class="narrator">Polite to the machine. Mostly.</p>
+    </div>
+    <div class="voice">
+      <div class="panel">
+        <div class="panel-head"><span>Manners ledger</span><span>prompts containing</span></div>
+        <div class="v-rcpt">
+          <div class="rcpt-row"><span>please</span><span class="rcpt-dots"></span><b>76 <i>· 1.3%</i></b></div>
+          <div class="rcpt-row"><span>thanks</span><span class="rcpt-dots"></span><b>17</b></div>
+          <div class="rcpt-row"><span>sorry</span><span class="rcpt-dots"></span><b>12</b></div>
+          <div class="rcpt-row"><span>emoji</span><span class="rcpt-dots"></span><b>40 <i>· 0.7%</i></b></div>
+          <div class="rcpt-row"><span>“shit”</span><span class="rcpt-dots"></span><b>4 <i>· 2 pasted</i></b></div>
+          <div class="rcpt-row"><span>“just”</span><span class="rcpt-dots"></span><b>9.9 <i>/ 100</i></b></div>
+          <div class="rcpt-row"><span>“make sure”</span><span class="rcpt-dots"></span><b>1.6 <i>/ 100</i></b></div>
+        </div>
+        <p class="footnote">Emoji excludes 510 UI glyphs that arrive inside pasted logs. “shit” includes 2 inside pasted articles. Nathan typed no expletive.</p>
+      </div>
+      <div>
+        <p class="v-joke">You said “just” 569 times. <em>Each one was work.</em></p>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">09 — How you speak</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 10 · THE VERBS ================= -->
+<section class="slide" data-chapter="verbs" data-title="The verbs" aria-label="The verbs">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>10 / 20</b></span></header>
+  <div class="s-body">
+    <div class="lead">
+      <span class="kicker"><i class="k-dot"></i>The verbs</span>
+      <p class="narrator">Use it, build it, check it. Fix is the fee.</p>
+    </div>
+    <div class="verbs">
+      <div class="panel">
+        <div class="panel-head"><span>Top verbs · prompts containing</span><span>occurrences</span></div>
+        <div id="ch-verbs"></div>
+      </div>
+      <div class="rates">
+        <div class="rate-h"><span>Per 100 prompts</span><span><b>vocabulary rate</b></span></div>
+        <div class="rate-grid" id="rates"></div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">10 — The verbs</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 11 · THE DRIFT ================= -->
+<section class="slide" data-chapter="drift" data-title="The drift" aria-label="The drift">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>11 / 20</b></span></header>
+  <div class="s-body">
+    <div class="lead">
+      <span class="kicker"><i class="k-dot"></i>April → December</span>
+      <p class="narrator">April runs on questions. December runs on directives.</p>
+    </div>
+    <div class="drift" id="drift" role="img" aria-label="Seven measures comparing April–May with November–December 2026: questions 10.6% to 6.6%, ambitious words 2.5% to 11.2%, let's per 100 7.4 to 14.2, median words 15 to 21, build per 100 1.6 to 5.7, design per 100 0.2 to 2.9, emoji 1.3% to 7.8%."></div>
+    <div class="foot-row">
+      <p class="footnote">Apr–May n=949; Nov–Dec n=937 prompts. Each row is scaled to its own max. Values are printed.</p>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">11 — The drift</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 12 · THE SHAPE OF YOU ================= -->
+<section class="slide" data-chapter="dimensions" data-title="The shape of you" aria-label="The shape of you">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>12 / 20</b></span></header>
+  <div class="s-body">
+    <div class="lead">
+      <span class="kicker"><i class="k-dot"></i>How you changed</span>
+      <p class="narrator">By Q4 you give directives, ask for polish, and expect ambition.</p>
+    </div>
+    <div class="dims" id="dims"></div>
+    <div class="foot-row">
+      <p class="footnote">Scores are relative indices (0–100) of prompt shares against the year's ceiling. They show direction, not percentiles. Q2 = Apr–Jun · Q3 = Jul–Sep · Q4 = Oct–Dec.</p>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">12 — The shape of you</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 13 · WHAT YOU WORKED ON ================= -->
+<section class="slide" data-chapter="projects" data-title="What you worked on" aria-label="What you worked on">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>13 / 20</b></span></header>
+  <div class="s-body">
+    <div class="lead">
+      <span class="kicker"><i class="k-dot"></i>What you worked on</span>
+      <p class="narrator">Games Room in June. Hydrolyze mid-year. Talvan by December.</p>
+    </div>
+    <div class="proj">
+      <div class="panel">
+        <div class="panel-head"><span>Prompts by project · counts per month</span><span><b>hover: share of month</b></span></div>
+        <div id="ch-stack"></div>
+      </div>
+      <div class="proj-r">
+        <span class="pr-k">Talvan · prompts mentioning</span>
+        <span class="pr-big"><span class="count" data-countup="2">0</span><em>→</em><span class="count" data-countup="119">0</span></span>
+        <span class="pr-s">Talvan: 2 prompts in May → 119 in December.<br>A prompt can count for more than one project.</span>
+      </div>
+    </div>
+    <div class="foot-row">
+      <p class="footnote">Prompts match a project keyword pattern (stored in topics.json). A prompt can match more than one project. “Other” = no match. Games Room peaks in July (119); Hermes / infra leads Jun and Jul; Swim coaching leads Sep (50).</p>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">13 — What you worked on</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 14 · THE MODEL JOURNEY ================= -->
+<section class="slide" data-chapter="models" data-title="The model journey" aria-label="Who you talked to">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>14 / 20</b></span></header>
+  <div class="s-body">
+    <div class="lead">
+      <span class="kicker"><i class="k-dot"></i>Who you talked to</span>
+      <p class="narrator">18 models in nine months. You never stay with one lab.</p>
+    </div>
+    <div class="models">
+      <div class="panel tl-wrap">
+        <div class="panel-head"><span>Era timeline · Apr → Dec</span><span>18 model debuts marked</span></div>
+        <div id="ch-timeline"></div>
+      </div>
+      <div class="stats3">
+        <div class="st"><span class="st-k">Distinct models</span><span class="st-v count" data-countup="18">0</span><span class="st-s">parsed from session headers</span></div>
+        <div class="st"><span class="st-k">Debuted Oct–Dec</span><span class="st-v count" data-countup="7">0</span><span class="st-s">20 Oct → 11 Dec</span></div>
+        <div class="st"><span class="st-k">4 December</span><span class="st-v">MiniMax-M4</span><span class="st-s">same day as the Hermes runtime</span></div>
+      </div>
+      <div class="mchips" id="mchips"></div>
+      <p class="footnote">Models are parsed from session headers + runtime sessions. 92 early transcripts (Apr–Jul) carry no model line. First seen Oct–Dec: MiniMax-M3.1-Flash 20 Oct · deepseek-v4.1-flash 27 Oct · claude-fable-5-2 14 Nov · glm-5.4 17 Nov · kimi-k3.1-pro 22 Nov · MiniMax-M4 4 Dec · DeepSeek-Flash 11 Dec (plus claude-sonnet-5-5, 29 Sep).</p>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">14 — The model journey</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 15 · THE MACHINE GREW TOO ================= -->
+<section class="slide" data-chapter="machine" data-title="The machine grew too" aria-label="The machine grew too">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>15 / 20</b></span></header>
+  <div class="s-body">
+    <div class="lead">
+      <span class="kicker"><i class="k-dot"></i>The machine grew too</span>
+      <p class="narrator">In April the machine was small. In December it ran 87,846 tool calls a month.</p>
+    </div>
+    <div class="mach">
+      <div class="mcell"><span class="mk">Tool calls · December</span><b class="mv acid count" data-countup="87846">0</b><span class="ms">70,914 api calls in the month</span></div>
+      <div class="mcell"><span class="mk">Runtime sessions</span><b class="mv count" data-countup="6278">0</b><span class="ms">4,684 cron · 1,008 human · 524 subagent · 62 tool</span></div>
+      <div class="mcell"><span class="mk">Skills</span><b class="mv count" data-countup="84">0</b><span class="ms">42 cron schedules · 8 plugins</span></div>
+      <div class="mcell"><span class="mk">Cron runs</span><b class="mv count" data-countup="7302">0</b><span class="ms">42 schedules, firing</span></div>
+      <div class="mcell"><span class="mk">Input tokens</span><b class="mv">241.8<small>M</small></b><span class="ms">output 82.8M</span></div>
+      <div class="mcell"><span class="mk">Cache-read tokens</span><b class="mv">9.41<small>B</small></b><span class="ms">cache write 36.2M</span></div>
+      <div class="mcell"><span class="mk">Est. cost · December</span><b class="mv count" data-prefix="$" data-countup="370.22" data-decimals="2">0</b><span class="ms">482 priced at $285.15 + $85.07 est.</span></div>
+      <div class="mcell"><span class="mk">Messages</span><b class="mv count" data-countup="155037">0</b><span class="ms">70,914 api calls · 87,846 tool calls</span></div>
+    </div>
+    <div class="brain">
+      <span class="brain-k">The brain<i>gbrain · Postgres</i><span class="spark" id="spark" aria-hidden="true"></span></span>
+      <div><span class="mk">Pages dated 2026</span><b class="mv count" data-countup="93524">0</b><span class="ms">content-dated, not ingest-dated</span></div>
+      <div><span class="mk">Facts</span><b class="mv count" data-countup="53103">0</b><span class="ms">total facts, created Jun–Dec</span></div>
+      <div><span class="mk">Brain commits</span><b class="mv count" data-countup="58378">0</b><span class="ms">since 13 Jun 2026</span></div>
+    </div>
+    <div class="mach-notes">
+      <p class="note">December runtime from <b>state.db</b> · $370.22 = $285.15 from 482 priced sessions + $85.07 of unknown-source estimates on 2,090 sessions · 7,302 lifetime cron runs · brain counts content-dated, not ingest-dated.</p>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">15 — The machine grew too</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 16a · PATTERNS 01–02 ================= -->
+<section class="slide" data-chapter="patterns-a" data-title="What your brain learned · 01–02" aria-label="Patterns 01 and 02">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>16 / 20</b></span></header>
+  <div class="s-body">
+    <div class="pat-lead">
+      <span class="kicker"><i class="k-dot"></i>What your brain learned · 01–07</span>
+      <span class="pat-count">01–02 / 07</span>
+    </div>
+    <div class="pats two" id="pats-a"></div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">16 — What your brain learned</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 16b · PATTERNS 03–04 ================= -->
+<section class="slide" data-chapter="patterns-b" data-title="What your brain learned · 03–04" aria-label="Patterns 03 and 04">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>17 / 20</b></span></header>
+  <div class="s-body">
+    <div class="pat-lead">
+      <span class="kicker"><i class="k-dot"></i>What your brain learned · 01–07</span>
+      <span class="pat-count">03–04 / 07</span>
+    </div>
+    <div class="pats two" id="pats-b"></div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">17 — What your brain learned</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 16c · PATTERNS 05–07 ================= -->
+<section class="slide" data-chapter="patterns-c" data-title="What your brain learned · 05–07" aria-label="Patterns 05, 06 and 07">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>18 / 20</b></span></header>
+  <div class="s-body">
+    <div class="pat-lead">
+      <span class="kicker"><i class="k-dot"></i>What your brain learned · 01–07</span>
+      <span class="pat-count">05–07 / 07</span>
+    </div>
+    <div class="pats three" id="pats-c"></div>
+    <div class="pat-close">
+      <span class="pc">Seven patterns. One brain, read back.</span>
+      <span class="pm">gbrain · 7 patterns · 216 pattern pages</span>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">18 — What your brain learned</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 17 · THE VERDICT ================= -->
+<section class="slide" data-chapter="verdict" data-title="The verdict" aria-label="The verdict">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>19 / 20</b></span></header>
+  <div class="s-body">
+    <div class="s5-grid">
+      <div class="p-left">
+        <div class="p-kicker"><span class="kicker"><i class="k-dot"></i>The verdict · archetype 01 / 08</span></div>
+        <h2 class="p-title"><span class="p-the">The</span><span class="p-commander">Architect</span></h2>
+        <p class="p-reason">Because <b>11.2%</b> of your prompts were 100+ words long, and your longest was a <b>13,740-word</b> brief. You do not ask for items. You write the spec and hand over the how.</p>
+        <div class="p-receipt">
+          <div class="rcpt-row"><span>architect</span><span class="rcpt-dots"></span><b>61</b></div>
+          <div class="rcpt-row"><span>verifier</span><span class="rcpt-dots"></span><b>60</b></div>
+          <div class="rcpt-row"><span>corrector</span><span class="rcpt-dots"></span><b>58</b></div>
+          <div class="rcpt-row"><span>delegator</span><span class="rcpt-dots"></span><b>56</b></div>
+          <div class="rcpt-row"><span>directive</span><span class="rcpt-dots"></span><b>48</b></div>
+          <div class="rcpt-row"><span>polisher</span><span class="rcpt-dots"></span><b>45</b></div>
+          <div class="rcpt-row"><span>companion</span><span class="rcpt-dots"></span><b>38</b></div>
+          <div class="rcpt-row"><span>ambitious</span><span class="rcpt-dots"></span><b>35</b></div>
+        </div>
+        <p class="p-decmode">Oct–Dec mode: <b>COMMANDER</b> — directive 73 · ambitious 72</p>
+        <div class="p-actions">
+          <button class="btn btn-acid" type="button" data-share="verdict">Share card →</button>
+          <button class="btn btn-ghost" type="button" data-postx="verdict">Post on X →</button>
+          <button class="btn btn-ghost" type="button" id="copy-nums">Copy the numbers</button>
+        </div>
+        <p class="p-note" id="copy-note" role="status" aria-live="polite"></p>
+        <p class="footnote">The archetype is the highest of eight dimensions, computed from all 5,733 prompts. It is a read-back, not a benchmark.</p>
+      </div>
+      <div class="share-wrap">
+        <div class="share-cap"><span>Share frame · 9:16</span><span><b>1080 × 1920</b></span></div>
+        <div class="share-card" id="verdict-card">
+          <div class="share-inner">
+            <div class="sc-top"><span><b>Prompt Wrapped</b> 2026</span><span>TARS / receipt</span></div>
+            <div class="sc-kick">The verdict · archetype 01 / 08</div>
+            <div class="sc-title"><span class="sc-the">THE</span><span class="sc-commander">Architect</span></div>
+            <p class="sc-reason">Because <b>11.2%</b> of your prompts were 100+ words long, and your longest was a <b>13,740-word</b> brief.</p>
+            <div class="sc-mid">
+              <div><span>Peak day</span><b>30 Jun · 136</b></div>
+              <div><span>Longest run</span><b>61 days</b></div>
+              <div><span>Top phrase</span><b>let's · 851</b></div>
+            </div>
+            <div class="sc-stats">
+              <div class="sc-stat"><b>5,733</b><span>prompts</span></div>
+              <div class="sc-stat"><b>435,070</b><span>words</span></div>
+              <div class="sc-stat"><b>1,001</b><span>sessions</span></div>
+              <div class="sc-stat"><b>18</b><span>models</span></div>
+            </div>
+            <div class="sc-bottom">
+              <div class="sc-line">the logs read back to you.</div>
+              <div class="sc-handle"><span><b>@nathanmaxwell</b></span><span>16 Apr — 24 Dec 2026</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">19 — The verdict</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+<!-- ================= 18 · THE LEASH ================= -->
+<section class="slide" data-chapter="leash" data-title="The leash" aria-label="The last prompt">
+  <header class="slide-head"><span class="wordmark">Prompt Wrapped <em>2026</em></span><span class="s-meta">TARS / Hermes agent · 16 Apr — 24 Dec 2026</span><span class="s-count"><button class="snd" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound off</button><b>20 / 20</b></span></header>
+  <div class="s-body">
+    <div class="leash">
+      <div class="leash-top">
+        <div class="leash-term">
+          <div class="term-bar"><span>tty s1001 — session 1,001</span><span>24.12.26 13:24</span></div>
+          <div class="term-line"><span class="chev">&gt;</span><span id="typed-last" data-typed data-speed="9"></span><span class="cursor" aria-hidden="true"></span></div>
+          <div class="term-meta">94 words · 525 characters · prompt 5,733 of 5,733 · the last recorded human turn</div>
+        </div>
+        <div class="leash-narr">
+          <span class="kicker"><i class="k-dot"></i>The last prompt</span>
+          <p class="narrator">You closed the year the way you opened it: with a leash on the agent.</p>
+        </div>
+      </div>
+      <div class="leash-close">
+        <p class="lc-t">Your 2026 with TARS: <em>The Leash and the Loop.</em></p>
+        <span class="lc-s">5,733 prompts · 435,070 words · 1,001 sessions · 18 models · 1 brain</span>
+        <div class="leash-acts">
+          <a class="btn btn-acid" href="top_prompts_2026.txt" download>Download top prompts 2026 (.txt)</a>
+          <a class="btn btn-ghost" id="gist-link" href="/*__GIST__*/" target="_blank" rel="noopener">Source on GitHub</a>
+          <button class="btn btn-ghost" type="button" data-postx="leash">Post on X →</button>
+          <button class="btn btn-ghost" type="button" id="replay-top">Replay from the top</button>
+          <button class="btn btn-ghost" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound on</button>
+        </div>
+        <p class="colophon">Built by <b>TARS</b> · 24 Dec 2026 · sources: 10,091 raw human turns from session-corpus + state.db → 2,484 harness/automated rows dropped in cleaning → 54 automated prompts removed (cron/backfill runs, scripted tests, Talvan seat dispatches) → 150 job-dispatch sessions removed (Hermes CLI/coding/queue briefs such as “# BUILD DISPATCH”, “work kanban task”, “Extract wisdom from: …”) → 1,248 replayed turns collapsed (the same message re-imported when a session rolled over) → 13 messages Nathan wrote in Talvan chat, recovered from seat context, put back → <b>5,733 prompts</b> in <b>1,001 sessions</b>. Sources: gbrain Postgres and meta.json. Every number is computed. Caveats are footnoted on the slides. · built with Hermes Agent + gbrain · theme system: Omarchy · source + how-to: gist</p>
+      </div>
+    </div>
+  </div>
+  <footer class="slide-foot"><span class="s-hint">20 — The leash</span><span class="dots" aria-hidden="true"></span><button class="replay" type="button" data-replay>Replay</button></footer>
+</section>
+
+</main>
+<script>/*__ENGINE__*/</script>
+<script>
+(function(){
+  var D = /*__DATA__*/;
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var nf = function(v){return Math.round(v).toLocaleString('en-AU')};
+  var charts = [];
+  var chart = function(h){ if(h) charts.push(h); return h; };
+
+  /* ---------- deck ---------- */
+  var TOTAL = 20;
+  var deck = Wrapped.deck({root:'#deck', hint:false, onChange: function(e){
+    $$('.dots').forEach(function(d){ Array.prototype.forEach.call(d.children, function(c,k){ c.classList.toggle('on', k===e.index); }); });
+    charts.forEach(function(c){ try{ if(c.el && e.el && c.el.closest('.slide') === e.el){ c.redraw && c.redraw(); } }catch(err){} });
+  }});
+  $$('.dots').forEach(function(d){ for(var i=0;i<TOTAL;i++){ d.appendChild(document.createElement('i')); } });
+  /* dynamic NN / TOTAL counter, from the real slide count */
+  var realTotal = (deck && deck.slides) ? deck.slides.length : TOTAL;
+  $$('.s-count b').forEach(function(b, i){ b.textContent = ('0'+(i+1)).slice(-2) + ' / ' + realTotal; });
+  TOTAL = realTotal;
+
+  /* ---------- replay ---------- */
+  function replaySlide(slide){
+    if(!slide) return;
+    slide.classList.remove('w-active');
+    void slide.offsetWidth;
+    Wrapped.reveal(slide);
+    try{ slide.dispatchEvent(new CustomEvent('wrapped:enter',{detail:{}})); }catch(e){}
+    requestAnimationFrame(function(){ slide.classList.add('w-active'); });
+  }
+  document.addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-replay]') : null;
+    if(!b) return;
+    replaySlide(b.closest('.slide'));
+  });
+
+  /* ---------- sound ---------- */
+  function setSound(on){
+    Wrapped.sound({enabled:on});
+    $$('[data-sound], .snd').forEach(function(b){
+      var isHead = b.classList.contains('snd');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if(isHead){ b.textContent = on ? 'Sound on' : 'Sound off'; }
+      else { b.textContent = on ? 'Sound on' : 'Sound off'; }
+    });
+    var lb = document.getElementById('replay-top');
+  }
+  document.addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-sound]') : null;
+    if(!b) return;
+    var now = b.getAttribute('aria-pressed') !== 'true';
+    setSound(now);
+    if(now){ var s = Wrapped.sound({enabled:true}); s.click(); }
+  });
+
+  /* ---------- snapshots: the numbers ---------- */
+  var SNAP = {
+    total: {eyebrow:'PROMPT WRAPPED 2026 · THE TOTAL', big:'5,733', sub:'prompts. 435,070 words. 1,001 sessions. 222 days with a prompt.', foot:'@nathanmaxwell · TARS · 16 Apr → 24 Dec 2026', filename:'prompt-wrapped-2026-total.png'},
+    five:  {eyebrow:'PROMPT WRAPPED 2026 · FIVE TELLS', big:"LET'S", sub:"Top phrase: 851 prompts. Then just (569), no (434), build (375).", foot:'@nathanmaxwell · TARS · 5,733 prompts', filename:'prompt-wrapped-2026-five.png'},
+    clock: {eyebrow:'PROMPT WRAPPED 2026 · THE CLOCK', big:'11:00', sub:'Peak hour. 22:00–05:00 is 0.2% of exact-timestamp prompts. Peak weekday: Sunday.', foot:'@nathanmaxwell · TARS · 1,084 exact-timestamp prompts', filename:'prompt-wrapped-2026-clock.png'},
+    verdict: {eyebrow:'PROMPT WRAPPED 2026 · THE VERDICT', big:'THE ARCHITECT', sub:'11.2% of prompts were 100+ words long. You write the spec.', foot:'@nathanmaxwell · 5,733 prompts · 435,070 words · 18 models', filename:'prompt-wrapped-2026-verdict.png'}
+  };
+  window.__share = {};
+  document.addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-share]') : null;
+    if(!b) return;
+    ev.preventDefault();
+    var sp = SNAP[b.getAttribute('data-share')];
+    if(!sp) return;
+    var card = Wrapped.shareCard(document.body, {spec: sp, filename: sp.filename, preview: true});
+    window.__share.last = card;
+  });
+
+  /* ---------- copy the numbers ---------- */
+  var SUMMARY = [
+    'PROMPT WRAPPED 2026 — The logs read back to you.',
+    '16 Apr → 24 Dec 2026 · how Nathan prompted TARS.',
+    '',
+    'THE TOTAL — 5,733 prompts · 435,070 words · 1,001 sessions · 222 active days · 3,196,882 characters typed.',
+    'THE YEAR — 42.8% of prompts landed in June + July (2,451 of 5,733). Peak day 30 Jun (136). Longest run 61 days. Longest gap 18 days (1–18 Oct).',
+    'THE CLOCK — peak hour 11:00. 22:00–05:00 = 0.2% of exact-timestamp prompts. Peak weekday Sunday (1,007). Weekends 31.8%.',
+    'TWO REGISTERS — 34.1% of prompts are 10 words or fewer; 11.2% are 100+. "continue" is the most repeated prompt (126× verbatim). 229 pure go-signals. Longest brief 13,740 words (31 Oct).',
+    "FIVE PHRASES — let's/lets 851 · just 569 · no 434 · build 375 · make sure 81.",
+    'THE WORDS — the year in one word: LETS (725 prompts used it; 338 started with it). As a book: The Leash and the Loop.',
+    'HOW YOU SPEAK — please 76 (1.3%) · thanks 17 · sorry 12 · emoji 40 (0.7%) · just 9.9 per 100 prompts.',
+    'THE VERBS — use 1,018 · think 904 · want 754 · build 715 · get 700 · see 689.',
+    'THE DRIFT (Apr–May → Nov–Dec) — questions 10.6% → 6.6% · ambitious 2.5% → 11.2% · let\'s per 100 7.4 → 14.2 · median words 15 → 21 · build per 100 1.6 → 5.7 · design per 100 0.2 → 2.9 · emoji 1.3% → 7.8%.',
+    'PROJECTS — Talvan: 2 prompts in May → 119 in December.',
+    'MODELS — 18 distinct models; 7 debuted in Oct–Dec; MiniMax-M4 arrived 4 Dec (same day as the Hermes runtime).',
+    'THE MACHINE (December) — 87,846 tool calls · 6,278 sessions (4,684 cron · 1,008 human · 524 subagents) · 84 skills · 42 cron schedules · 7,302 cron runs · 8 plugins · 241.8M input tokens · 82.8M output tokens · 9.41B cache-read tokens · $370.22 est. cost (482 of 6,278 sessions priced).',
+    'THE BRAIN — 93,524 pages dated 2026 · 53,103 facts · 58,378 commits since 13 Jun.',
+    'SEVEN PATTERNS — 01 the standing rule · 02 the upstream fix · 03 mission command · 04 the call · 05 the trust curve · 06 the proof · 07 the loop.',
+    'THE VERDICT — THE ARCHITECT. architect 61 · verifier 60 · corrector 58 · delegator 56 · directive 48 · polisher 45 · companion 38 · ambitious 35. Oct–Dec mode: COMMANDER (directive 73 · ambitious 72).',
+    'THE LEASH — "lets run an spotify/raycast wrapped ajacent thing ... you have a long leash."'
+  ].join('\n');
+  window.__summary = SUMMARY;
+
+  var copyBtn = document.getElementById('copy-nums'), copyNote = document.getElementById('copy-note');
+  function done(msg){ if(copyNote){ copyNote.textContent = msg; setTimeout(function(){ if(copyNote.textContent===msg) copyNote.textContent=''; }, 2400); } }
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt).then(function(){ return true; }, function(){ return legacy(); });
+    }
+    return Promise.resolve(legacy());
+    function legacy(){
+      var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select();
+      var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta); return ok;
+    }
+  }
+  function copyBox(){
+    var old = document.getElementById('copybox'); if(old) old.remove();
+    var box = document.createElement('div'); box.className = 'copybox'; box.id = 'copybox';
+    box.innerHTML = '<div class="copybox-head"><span>Copy the numbers · clipboard blocked</span><button type="button" id="copybox-x">Close</button></div>' +
+      '<textarea readonly spellcheck="false" id="copybox-ta"></textarea>';
+    document.body.appendChild(box);
+    var ta = document.getElementById('copybox-ta'); ta.value = SUMMARY;
+    ta.focus(); ta.select();
+    document.getElementById('copybox-x').addEventListener('click', function(){ box.remove(); });
+    return box;
+  }
+  if(copyBtn) copyBtn.addEventListener('click', function(){
+    copyText(SUMMARY).then(function(ok){
+      if(ok){ done('COPIED ✓ — the numbers, as plain text'); }
+      else { copyBox(); done('CLIPBOARD BLOCKED — the text is selected: press ⌘C / CTRL+C'); }
+    });
+  });
+
+  var top = document.getElementById('replay-top');
+  if(top) top.addEventListener('click', function(){ deck.goTo(0); });
+
+  /* ============================================================
+     CHARTS
+     ============================================================ */
+  /* 03 — month barcode */
+  (function(){
+    var host = document.getElementById('hm'); if(!host) return;
+    var map = {}; D.daily.forEach(function(d){ map[d.date] = d.n; });
+    var MON = [['2026-04','Apr'],['2026-05','May'],['2026-06','Jun'],['2026-07','Jul'],['2026-08','Aug'],['2026-09','Sep'],['2026-10','Oct'],['2026-11','Nov'],['2026-12','Dec']];
+    var base = {}; D.monthly.forEach(function(m){ base[m.month] = m.turns; });
+    var peakD = D.daily.reduce(function(a,b){ return b.n > a.n ? b : a; }, D.daily[0] || {date:"2026-06-30", n:0});
+    var peakIso = peakD.date, peakMonth = peakIso.slice(0,7);
+    var maxN = peakD.n, html = '';
+    MON.forEach(function(m, mi){
+      var days = new Date(Date.UTC(+m[0].slice(0,4), +m[0].slice(5,7), 0)).getUTCDate();
+      html += '<div class="hm-col"><div class="hm-cells">';
+      for(var d=1; d<=days; d++){
+        var iso = m[0] + '-' + (d<10?'0':'') + d;
+        var n = map[iso];
+        var cls='cell', o=0;
+        if(iso < '2026-04-16'){ cls += ' pre'; }
+        else if(n === undefined){ cls += (iso >= '2026-10-01' && iso <= '2026-10-18') ? ' gap' : ' zero'; }
+        else if(iso === peakIso){ cls += ' peak'; o = 1; }
+        else if(n === 0){ cls += ' zero'; }
+        else { o = n <= 15 ? .24 : n <= 40 ? .46 : n <= 80 ? .72 : 1; }
+        html += '<i class="'+cls+'" style="--o:'+o+';--d:'+(mi*55 + d*4)+'ms"></i>';
+      }
+      html += '</div><div class="hm-lab"><b'+(m[0]===peakMonth?' class="peak"':'')+'>' + m[1] + '</b><span>' + nf(base[m[0]]) + '</span></div></div>';
+    });
+    host.innerHTML = html;
+  })();
+
+  /* 04 — monthly bars */
+  (function(){
+    var host = document.getElementById('mbars'); if(!host) return;
+    var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var max = Math.max.apply(null, D.monthly.map(function(m){return m.turns;}));
+    var plot = '<div class="mb-plot">', labs = '<div class="mb-lab">';
+    D.monthly.forEach(function(m, i){
+      var h = (m.turns / max * 100), mon = MON[+m.month.slice(5,7) - 1];
+      var hi = (m.month === '2026-06' || m.month === '2026-07');
+      plot += '<div class="mb-col" style="--h:'+h.toFixed(2)+'%;--d:'+(i*70)+'ms"><i class="mb-bar'+(hi?' hi':'')+'"></i><span class="mb-v">'+nf(m.turns)+'</span></div>';
+      labs += '<div><b>'+mon+'</b></div>';
+    });
+    plot += '</div>'; labs += '</div>';
+    host.innerHTML = plot + labs;
+  })();
+
+  /* 05 — dial */
+  chart(Wrapped.dial('#ch-dial', {hours: D.hour.bins, peak: 11, size: 470}));
+
+  /* 06 — histogram */
+  (function(){
+    var bs = D.buckets.map(function(b){
+      return {label: b.label.replace('>=','≥').replace('<=','≤').replace(/-/g,'–'), value: b.n};
+    });
+    chart(Wrapped.histogram('#ch-hist', {buckets: bs, medianLine: '11–30', medianLabel: 'median 18 words', height: 300}));
+  })();
+
+  /* 08 — cloud */
+  chart(Wrapped.cloud('#ch-cloud', {words: D.cloud, height: (document.documentElement.clientWidth >= 760 ? 356 : 300), seed: 11}));
+  (function(){
+    var host = document.getElementById('wtop'); if(!host) return;
+    host.innerHTML = D.cloud.slice(0,10).map(function(w){
+      return '<div class="rcpt-row"><span>'+w.text+'</span><span class="rcpt-dots"></span><b>'+nf(w.weight)+'</b></div>';
+    }).join('');
+  })();
+
+  /* 10 — verbs bars + rate strip */
+  chart(Wrapped.bars('#ch-verbs', {items: D.verbs, rowH: 54}));
+  (function(){
+    var host = document.getElementById('rates'); if(!host) return;
+    var max = Math.max.apply(null, D.rate_words.map(function(r){return r.value;}));
+    host.innerHTML = D.rate_words.map(function(r,i){
+      var v = (Math.round(r.value*10)/10).toString();
+      return '<div class="rt"><span class="rt-k">'+r.label+'</span><span class="rt-v">'+v+'</span><span class="rt-t"><i style="--w:'+(r.value/max*100).toFixed(1)+'%;--d:'+(i*70)+'ms"></i></span></div>';
+    }).join('');
+  })();
+
+  /* 11 — drift rows */
+  (function(){
+    var host = document.getElementById('drift'); if(!host) return;
+    var A = D.change.apr_may, N = D.change.nov_dec;
+    var rows = [
+      {k:'questions', s:'% of prompts', a:A.question_rate*100, b:N.question_rate*100, sa:'10.6%', sb:'6.6%'},
+      {k:'ambitious words', s:'max · 100x · swarm …', a:A.ambitious_rate*100, b:N.ambitious_rate*100, sa:'2.5%', sb:'11.2%'},
+      {k:"“let's”", s:'per 100 prompts', a:A["let's_per_100"], b:N["let's_per_100"], sa:'7.4', sb:'14.2'},
+      {k:'median words', s:'per prompt', a:A.median_words, b:N.median_words, sa:'15', sb:'21'},
+      {k:'build', s:'per 100 prompts', a:A.build_per_100, b:N.build_per_100, sa:'1.6', sb:'5.7'},
+      {k:'design', s:'per 100 prompts', a:A.design_per_100, b:N.design_per_100, sa:'0.2', sb:'2.9'},
+      {k:'emoji', s:'% of prompts', a:A.emoji_rate*100, b:N.emoji_rate*100, sa:'1.3%', sb:'7.8%'}
+    ];
+    var html = '<div class="dr-head"><span>Measure</span><span class="dr-lg"><i><s></s>Apr–May · n=949</i><i><s class="now"></s>Nov–Dec · n=937</i></span><span class="dr-r">Apr–May → Nov–Dec</span></div>';
+    html += rows.map(function(r, i){
+      var m = Math.max(r.a, r.b) || 1;
+      return '<div class="dr-row"><span class="dr-k">'+r.k+'<i>'+r.s+'</i></span>'+
+        '<span class="dr-bars"><i class="dr-b" style="--w:'+(r.a/m*100).toFixed(1)+'%;--d:'+(i*80)+'ms"></i><i class="dr-b now" style="--w:'+(r.b/m*100).toFixed(1)+'%;--d:'+(i*80+90)+'ms"></i></span>'+
+        '<span class="dr-v'+(r.b<r.a?' down':'')+'">'+r.sa+'<s>→</s><span class="to">'+r.sb+'</span></span></div>';
+    }).join('');
+    host.innerHTML = html;
+  })();
+
+  /* 12 — dimension tracks */
+  (function(){
+    var host = document.getElementById('dims'); if(!host) return;
+    var Q = D.dimensions.by_quarter, q2 = Q['2026-Q2'], q3 = Q['2026-Q3'], q4 = Q['2026-Q4'];
+    var order = D.dimensions.order.slice().sort(function(a,b){
+      return Math.abs(q4[b]-q2[b]) - Math.abs(q4[a]-q2[a]);
+    });
+    var html = '<div class="dim-head"><span>Dimension</span><span>Q2</span><span>Q3</span><span>Q4</span><span>0 → 100</span></div>';
+    html += order.map(function(k, i){
+      var a=q2[k], b=q3[k], c=q4[k], hi = Math.abs(c-a) >= 30;
+      var x1=a, x2=b, x3=c;
+      var s1l=Math.min(x1,x2), s1w=Math.abs(x2-x1), s2l=Math.min(x2,x3), s2w=Math.abs(x3-x2);
+      return '<div class="dim-row'+(hi?' hi':'')+'">'+
+        '<span class="dim-k">'+k+'</span>'+
+        '<span class="dim-n q2">'+a+'</span><span class="dim-n q3">'+b+'</span><span class="dim-n q4">'+c+'</span>'+
+        '<span class="dim-track"><i class="dim-rail"></i>'+
+          '<i class="dim-seg" style="left:'+s1l+'%;width:'+s1w+'%;--d:'+(i*50+120)+'ms"></i>'+
+          '<i class="dim-seg s2" style="left:'+s2l+'%;width:'+s2w+'%;--d:'+(i*50+420)+'ms"></i>'+
+          '<i class="dim-dot" style="left:'+x1+'%"></i><i class="dim-dot" style="left:'+x2+'%"></i><i class="dim-dot q4" style="left:'+x3+'%"></i>'+
+        '</span></div>';
+    }).join('');
+    host.innerHTML = html;
+  })();
+
+  /* 13 — projects stack (theme-aware: redraws on theme change) */
+  window.__drawProjects = function(){
+    var t = D.topics, ser = t.series;
+    var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var months = t.months.map(function(m){ return MON[+m.slice(5,7)-1]; });
+    var cs = getComputedStyle(document.documentElement);
+    function cv(n){ return cs.getPropertyValue(n).trim() || '#888'; }
+    var colors = {
+      'Games Room': cv('--acid'), 'Hydrolyze': cv('--signal'), 'Swim coaching': cv('--bone'),
+      'Brain / memory': cv('--c-mm27'), 'Hermes / infra': cv('--olive'), 'Talvan': cv('--bone-2'),
+      'Websites': cv('--c-other'), 'Underscored': cv('--c-claude')
+    };
+    var order = ['Games Room','Hydrolyze','Swim coaching','Brain / memory','Hermes / infra','Talvan','Websites','Underscored'];
+    var series = order.filter(function(k){ return t.topics.indexOf(k) >= 0; }).map(function(k){
+      return {name:k, color:colors[k], values: ser.map(function(s){ return s.counts[k] || 0; })};
+    });
+    series.push({name:'Other', color: cv('--c-unknown'), values: ser.map(function(s){ return s.other || 0; })});
+    chart(Wrapped.stack('#ch-stack', {months: months, series: series, height: 386}));
+    var host = document.getElementById('proj-legend'); if(host){
+      host.innerHTML = series.map(function(x){ return '<span><i style="background:'+x.color+'"></i>'+x.name+'</span>'; }).join('');
+    }
+  };
+  window.__drawProjects();
+
+  window.__onThemeChange = function(){
+    if(window.__drawProjects) window.__drawProjects();
+    if(window.__charts) window.__charts.forEach(function(c){ try{ c.redraw && c.redraw(); }catch(e){} });
+  };
+
+  /* 14 — timeline + model chips */
+  (function(){
+    var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var pretty = function(n){ return String(n).replace(/^glm/i,'GLM').replace(/^kimi/i,'Kimi').replace(/^claude/i,'Claude'); };
+    var ym = function(s){ return MON[+s.slice(5,7)-1]; };
+    var eras = D.models.eras.map(function(e){
+      var to = new Date(Date.UTC(+e.to.slice(0,4), +e.to.slice(5,7), 1) - 86400000).toISOString().slice(0,10);
+      var rng = ym(e.from) === ym(e.to) ? ym(e.from) : ym(e.from) + '–' + ym(e.to);
+      return {from: e.from + '-01', to: to, model: pretty(e.model), label: rng};
+    });
+    var markers = Object.keys(D.models.first_seen).map(function(k){
+      return {date: D.models.first_seen[k], label: ''};
+    });
+    chart(Wrapped.timeline('#ch-timeline', {eras: eras, markers: markers}));
+    var chips = Object.keys(D.models.first_seen).map(function(k){
+      var d = D.models.first_seen[k], dd = new Date(d+'T00:00:00Z');
+      var neu = d >= '2026-11-01';
+      return '<span class="mchip'+(neu?' new':'')+'"><b>'+pretty(k)+'</b><span>'+dd.getUTCDate()+' '+MON[dd.getUTCMonth()]+'</span></span>';
+    }).join('');
+    var host = document.getElementById('mchips'); if(host) host.innerHTML = chips;
+  })();
+
+  /* 15 — brain sparkline */
+  (function(){
+    var host = document.getElementById('spark'); if(!host) return;
+    var pages = D.machine.brain.new_pages.map(function(p){ return p.pages; });
+    var max = Math.max.apply(null, pages);
+    host.innerHTML = pages.map(function(v, i){
+      return '<i class="'+(i===pages.length-1?'now':'')+'" style="--h:'+Math.max(6,(v/max*100))+'%"></i>';
+    }).join('');
+  })();
+
+  /* 16 — pattern cards */
+  (function(){
+    function card(p, i){
+      return '<article class="pat"><span class="pat-wm" aria-hidden="true">'+p.index+'</span>'+
+        '<div class="pat-top"><span class="pat-i">'+p.index+'</span><span class="pat-rule" style="--d:'+(i*120)+'ms"></span><span class="pat-of">/ 07</span></div>'+
+        '<span class="pat-k">'+p.kicker+'</span>'+
+        '<h3 class="pat-t">'+p.title+'</h3>'+
+        '<blockquote class="pat-q">“'+p.quote+'”</blockquote>'+
+        '<span class="pat-n">'+p.quote_note+'</span>'+
+        '<p class="pat-b">'+p.body+'</p>'+
+        '<div class="pat-sig"><b>Measured as</b><span>'+p.stat_signature+'</span></div>'+
+        '<span class="pat-slug"><b>gbrain</b> · '+p.brain_slug+'</span>'+
+      '</article>';
+    }
+    var P = D.patterns;
+    var a = document.getElementById('pats-a'), b = document.getElementById('pats-b'), c = document.getElementById('pats-c');
+    if(a) a.innerHTML = P.slice(0,2).map(card).join('');
+    if(b) b.innerHTML = P.slice(2,4).map(card).join('');
+    if(c) c.innerHTML = P.slice(4,7).map(card).join('');
+  })();
+
+  /* leash: final prompt */
+  var tl = document.getElementById('typed-last');
+  if(tl && D.quotes && D.quotes.last_prompt){ tl.setAttribute('data-text', D.quotes.last_prompt.text); tl.textContent = D.quotes.last_prompt.text; }
+
+  /* charts redraw on viewport change (own listener; RO is the engine's, this is the belt-and-braces) */
+  var rzT = 0;
+  window.addEventListener('resize', function(){
+    clearTimeout(rzT);
+    rzT = setTimeout(function(){ charts.forEach(function(c){ try{ c.redraw && c.redraw(); }catch(e){} }); }, 160);
+  });
+
+  /* expose for QA */
+  window.__deck = deck;
+  window.__wrapped_summary = SUMMARY;
+  window.__charts = charts;
+})();
+</script>
+<script>
+(function(){
+  var POSTX = {
+    verdict: "i gave my AI agent 5,733 prompts this year. 435,070 words. 1,001 sessions. 18 models. it counted all of them and read back what kind of prompter i am: THE ARCHITECT. every number from my own logs. run it on yours.",
+    leash:   "prompt wrapped 2026: i counted a year of prompting an AI agent. 5,733 prompts, 435,070 words, 1,001 sessions, 18 models, one brain. 20 slides, 26 themes, every number from my own logs. open source: run it on yours."
+  };
+  function shareUrl(){
+    var u = new URL(location.href);
+    var t = u.searchParams.get('theme');
+    if(!t || t === 'astro') u.searchParams.delete('theme');
+    u.searchParams.delete('v');
+    u.hash = '';
+    return u.toString();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-postx]') : null;
+    if(!b) return;
+    e.preventDefault();
+    var k = b.getAttribute('data-postx');
+    var text = POSTX[k] || POSTX.verdict;
+    var href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(shareUrl());
+    window.open(href, '_blank', 'noopener,noreferrer');
+  });
+  window.__postx = POSTX;
+})();
+</script>
+<script>
+/* theme switcher: Omarchy themes (+ Astro, matching the X profile) */
+(function(){
+  var THEMES = window.__THEMES || [];
+  var root = document.documentElement;
+  function get(id){ for(var i=0;i<THEMES.length;i++){ if(THEMES[i].id===id) return THEMES[i]; } return THEMES[0]; }
+  var cur = root.getAttribute('data-theme') || 'astro';
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  function syncButtons(){
+    var t = get(cur);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-open]'), function(b){
+      b.innerHTML = '<i class="th-dot"></i><span class="th-txt">Theme · ' + t.name + '</span>';
+      b.setAttribute('title', 'Switch theme (T) · current: ' + t.name);
+    });
+    if(metaTheme) metaTheme.setAttribute('content', t.colors.ink);
+  }
+  function apply(id, opts){
+    opts = opts || {};
+    var t = get(id); cur = t.id;
+    root.setAttribute('data-theme', t.id);
+    try{ localStorage.setItem('pw-theme', t.id); }catch(e){}
+    if(opts.url !== false){ try{ var u = new URL(location.href); u.searchParams.set('theme', t.id); history.replaceState(null, '', u.pathname + u.search + u.hash); }catch(e){} }
+    syncButtons();
+    Array.prototype.forEach.call(document.querySelectorAll('.th-item'), function(it){ it.setAttribute('aria-pressed', it.getAttribute('data-theme') === t.id ? 'true' : 'false'); });
+    if(window.__onThemeChange){ try{ window.__onThemeChange(t); }catch(e){} }
+  }
+  window.__applyTheme = apply;
+  window.__theme = function(){ return cur; };
+
+  Array.prototype.forEach.call(document.querySelectorAll('.s-count'), function(c){
+    if(c.querySelector('[data-theme-open]')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'snd theme-open'; b.setAttribute('data-theme-open',''); b.setAttribute('aria-haspopup','dialog');
+    c.insertBefore(b, c.firstChild);
+  });
+  syncButtons();
+
+  function closePanel(){
+    var ov = document.querySelector('.th-overlay'); if(ov) ov.remove();
+    document.removeEventListener('keydown', onKey, true);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-open]'), function(b){ b.setAttribute('aria-expanded','false'); });
+  }
+  function onKey(e){
+    if(e.key === 'Escape'){ e.preventDefault(); closePanel(); var b=document.querySelector('.theme-open'); if(b) b.focus(); }
+  }
+  function row(t){
+    var it = document.createElement('button'); it.type='button'; it.className='th-item'; it.setAttribute('data-theme', t.id);
+    it.setAttribute('aria-pressed', t.id === cur ? 'true' : 'false');
+    var sw = '<span class="th-swatches" aria-hidden="true"><i style="background:'+t.colors.ink+'"></i><i style="background:'+t.colors.acid+'"></i><i style="background:'+t.colors.signal+'"></i><i style="background:'+t.colors.bone+'"></i></span>';
+    it.innerHTML = sw + '<span class="th-name">'+t.name+'</span><span class="th-credit">'+t.credit+'</span>';
+    it.addEventListener('click', function(){ apply(t.id); });
+    return it;
+  }
+  function openPanel(){
+    closePanel();
+    var ov = document.createElement('div'); ov.className='th-overlay';
+    var panel = document.createElement('div'); panel.className='th-panel'; panel.setAttribute('role','dialog'); panel.setAttribute('aria-modal','true'); panel.setAttribute('aria-label','Theme switcher');
+    panel.innerHTML = '<div class="th-head"><b>Theme</b><input class="th-search" type="search" placeholder="Search '+THEMES.length+' themes…" aria-label="Search themes" autocomplete="off"><button class="th-close" type="button">Close</button></div><div class="th-list" role="list"></div><div class="th-foot">Omarchy theme colours + Astro (your X profile) · press T to open · ↑↓ to move · enter to pick · saved on this device</div>';
+    var list = panel.querySelector('.th-list');
+    var mine = THEMES.filter(function(t){ return t.id === 'astro' || t.id === 'red-rising'; });
+    var others = THEMES.filter(function(t){ return t.id !== 'astro' && t.id !== 'red-rising'; });
+    function section(title){ var d=document.createElement('div'); d.className='th-sec'; d.textContent=title; list.appendChild(d); }
+    function fill(filter){
+      list.innerHTML='';
+      var f = (filter||'').trim().toLowerCase();
+      function addGroup(title, arr){ var a = arr.filter(function(t){ return !f || t.name.toLowerCase().indexOf(f)>=0 || t.id.indexOf(f)>=0 || (t.credit||'').toLowerCase().indexOf(f)>=0; }); if(!a.length) return; section(title); a.forEach(function(t){ list.appendChild(row(t)); }); }
+      addGroup('Your profile — X match', mine.filter(function(t){ return t.id==='astro'; }));
+      addGroup('Your Omarchy theme', mine.filter(function(t){ return t.id==='red-rising'; }));
+      addGroup('Omarchy themes ('+others.length+')', others);
+      if(!f){ var on = list.querySelector('[aria-pressed="true"]'); }
+    }
+    fill('');
+    var search = panel.querySelector('.th-search');
+    search.addEventListener('input', function(){ fill(search.value); });
+    panel.querySelector('.th-close').addEventListener('click', function(){ closePanel(); });
+    panel.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+        var items = Array.prototype.slice.call(list.querySelectorAll('.th-item')); if(!items.length) return;
+        var i = items.indexOf(document.activeElement);
+        e.preventDefault();
+        items[e.key === 'ArrowDown' ? Math.min(items.length-1, i+1) : Math.max(0, i-1)].focus();
+      }
+    });
+    ov.appendChild(panel); ov.addEventListener('click', function(e){ if(e.target === ov) closePanel(); });
+    document.body.appendChild(ov);
+    document.addEventListener('keydown', onKey, true);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-open]'), function(b){ b.setAttribute('aria-expanded','true'); });
+    search.focus();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-theme-open]') : null;
+    if(b){ e.preventDefault(); if(document.querySelector('.th-overlay')) closePanel(); else openPanel(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 't' && e.key !== 'T') return;
+    if(e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target; if(t && (t.tagName==='INPUT' || t.tagName==='TEXTAREA' || t.isContentEditable)) return;
+    if(document.querySelector('.th-overlay')) closePanel(); else openPanel();
+  });
+  window.__openThemePanel = openPanel;
+})();
+</script>
+</body>
+</html>

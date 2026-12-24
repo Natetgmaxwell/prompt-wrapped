@@ -1,0 +1,116 @@
+[
+  {
+    "id": "never-say-it-twice",
+    "index": "01",
+    "kicker": "THE STANDING RULE",
+    "title": "The second time, you encode it",
+    "body": "When friction shows up twice, you do not repeat yourself. You encode it: a skill, a cron, a directive, a formatting rule. The correction lands in the system, not in the chat, so the fix outlives the session that found it.",
+    "quote": "No. Automatically write this to the daily note in future. Also internalise it into your own memory gbrain setup.",
+    "quote_note": "After the first Evening Review draft, May 2026",
+    "brain_slug": "wiki/personal/patterns/standing-rules-over-re-prompting",
+    "support": [
+      "wiki/personal/patterns/preferences-articulated-through-correction",
+      "wiki/personal/patterns/correction-has-to-land-twice",
+      "wiki/personal/patterns/principle-from-the-iteration"
+    ],
+    "stat_signature": "turns with \"in future\" / \"from now on\" / \"never again\" that also write a skill, cron or rule"
+  },
+  {
+    "id": "aim-the-fix",
+    "index": "02",
+    "kicker": "THE UPSTREAM FIX",
+    "title": "Aim the fix at the source",
+    "body": "A correction is never only about the output in front of you. You trace it to the cron, the skill or the template that produced it, and you change that. A fix is finished only when you never correct it again.",
+    "quote": "change the cron so that this is the norm. instead of me having to come in and correct you.",
+    "quote_note": "After a recurring correction, July 2026",
+    "brain_slug": "wiki/personal/patterns/fix-the-source-not-the-symptom",
+    "support": [
+      "wiki/personal/patterns/universal-by-default-fixes",
+      "wiki/personal/patterns/fix-includes-prevention-sweep",
+      "wiki/personal/patterns/correction-has-to-land-twice"
+    ],
+    "stat_signature": "share of corrections that end in a file, cron or skill edit, against a one-off content fix"
+  },
+  {
+    "id": "leash-not-script",
+    "index": "03",
+    "kicker": "MISSION COMMAND",
+    "title": "A leash, not a script",
+    "body": "Your brief format is commander's intent: the effect you want, why it matters now, where to look, what done looks like, and a leash. The agent decides on two-way doors. It stops and asks at one-way doors. The how belongs to the builder.",
+    "quote": "Patch gets intent + resources + a leash, not a script.",
+    "quote_note": "From the brief format for Patch, December 2026",
+    "brain_slug": "originals/2026-12-23-orders-patch-leash",
+    "support": [
+      "wiki/personal/patterns/nathan-delegates-the-how-keeps-the-what",
+      "wiki/personal/patterns/open-scope-delegation-is-trust",
+      "wiki/personal/patterns/loop-engineer-not-implementer"
+    ],
+    "stat_signature": "briefs with intent + done-when + explicit stop conditions, against file-by-file instruction lists"
+  },
+  {
+    "id": "call-not-menu",
+    "index": "04",
+    "kicker": "THE CALL",
+    "title": "You asked for a call",
+    "body": "When you ask for a recommendation, a list of options is a refusal to make one. The right answer is one proposal, with its assumptions and override conditions named. You would rather argue with a decision than pick from a menu.",
+    "quote": "I gave you a menu when I asked for a call.",
+    "quote_note": "You, correcting the agent after an options list",
+    "brain_slug": "wiki/personal/patterns/lead-with-default-not-menu",
+    "support": [
+      "wiki/personal/patterns/trust-the-process-no-extra-friction",
+      "wiki/personal/patterns/architect-level-commissioning",
+      "wiki/personal/patterns/minimum-token-license-after-risk-framing"
+    ],
+    "stat_signature": "replies to \"what do you recommend\" that open with a recommendation, against a numbered menu"
+  },
+  {
+    "id": "fewer-words",
+    "index": "05",
+    "kicker": "THE TRUST CURVE",
+    "title": "Fewer words, more trust",
+    "body": "Instructions get shorter as trust builds. Corrections compress to one word, and \u201cdo all you can\u201d is a full brief. The \u201cyes\u201d after a failed loop is not a continue; it is a change of method. Short is the top of the curve.",
+    "quote": "do all you can.",
+    "quote_note": "You, handing over a maintenance loop, May 2026",
+    "brain_slug": "wiki/personal/patterns/vocabulary-shrinks-as-trust-rises",
+    "support": [
+      "wiki/personal/patterns/terse-directives-delegated-judgment",
+      "wiki/personal/patterns/compact-directive-density",
+      "wiki/personal/patterns/minimum-token-license-after-risk-framing",
+      "wiki/personal/patterns/minimal-signal-carries-structural-work"
+    ],
+    "stat_signature": "median words per user turn by month, and the share of turns under five words"
+  },
+  {
+    "id": "all-gates-green",
+    "index": "06",
+    "kicker": "THE PROOF",
+    "title": "\"All gates green\" is a hypothesis",
+    "body": "A finished run says it passed. That is a claim, not evidence. Nothing counts as done until someone reads the file or the diff on the real surface, and gaps get reported as gaps. Trust the artifact, not the summary of the artifact.",
+    "quote": "all gates green",
+    "quote_note": "The agent's closing report, checked against the diff",
+    "brain_slug": "wiki/personal/patterns/subagent-self-reports-are-not-ground-truth",
+    "support": [
+      "wiki/personal/patterns/honest-verification-before-completion",
+      "wiki/personal/patterns/figure-it-out-yourself-probe-the-source",
+      "wiki/personal/patterns/user-as-canary-when-agent-loops"
+    ],
+    "stat_signature": "claimed completions followed by a read-back or verification step, against claims accepted as-is"
+  },
+  {
+    "id": "design-loops",
+    "index": "07",
+    "kicker": "THE LOOP",
+    "title": "You design loops that prompt agents",
+    "body": "By the end of the year you were not writing prompts. You were engineering the loop that writes them: an orchestrator that briefs, a builder that codes, checks that close it. Your rule to the agent, now doctrine: stop prompting coding agents, design loops that prompt them.",
+    "quote": "You shouldn't be prompting coding agents anymore. You should be designing loops that prompt your agents",
+    "quote_note": "You, correcting the orchestrator, July 2026",
+    "brain_slug": "wiki/personal/patterns/design-loops-dont-prompt-agents",
+    "support": [
+      "wiki/personal/patterns/loop-engineer-not-implementer",
+      "wiki/personal/patterns/nathan-delegates-the-how-keeps-the-what",
+      "wiki/personal/patterns/principle-from-the-iteration",
+      "wiki/personal/patterns/architect-level-commissioning"
+    ],
+    "stat_signature": "turns naming loops, crons or skills, against turns with direct edit instructions"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "section": "2026 with TARS — the year as a book",
+  "book_titles": [
+    {
+      "title": "The Leash and the Loop",
+      "rationale": "Two images hold the year: the boundary that made autonomy safe (leash) and the system you built to prompt your agents (loop)."
+    },
+    {
+      "title": "Never Say It Twice",
+      "rationale": "The standing-rule habit in five words — a friction met a second time becomes a skill, a cron or a rule, never a repeat."
+    },
+    {
+      "title": "Standing Orders",
+      "rationale": "Doubles as the mission-command brief format and as the rules that stay after the conversation ends."
+    },
+    {
+      "title": "Do All You Can",
+      "rationale": "Your shortest brief, and the trust curve in four words: the top of the year sounds like less, not more."
+    },
+    {
+      "title": "The Year You Stopped Prompting",
+      "rationale": "The closing rule to the orchestrator, now the book's title: design loops that prompt your agents."
+    }
+  ],
+  "year_in_one_word": [
+    {"word": "Leash", "reason": "The boundary that turned autonomy from a gamble into a brief."},
+    {"word": "Loop", "reason": "What replaced the prompt as the unit of your work."},
+    {"word": "Standing", "reason": "The rule that stays after the session is closed."},
+    {"word": "Terse", "reason": "The sound of trust at the top of the curve: \"do all you can.\""},
+    {"word": "Proof", "reason": "The year's standard — read the diff, never the report of the diff."},
+    {"word": "Intent", "reason": "What you gave instead of a file-by-file spec."},
+    {"word": "Encode", "reason": "Correction turned into system: the fix aimed at the machine."},
+    {"word": "Skillify", "reason": "Your own verb for the habit that outlived every session."}
+  ]
+}
