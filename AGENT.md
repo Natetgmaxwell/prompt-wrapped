@@ -24,6 +24,14 @@ You need the person's own prompts (what they typed), not agent output. Check in 
 
 If you cannot find any logs, stop and ask the user where their chat history lives. Never invent data.
 
+Common non-Hermes sources (read one line first to confirm the shape):
+
+- **Claude Code** — `~/.claude/projects/<project>/*.jsonl`. Each line is JSON. User turns are entries with `type == "user"` and `message.role == "user"`; the text sits in `message.content` (a string or a list of blocks; keep only `type == "text"` blocks, skip `tool_result`). Timestamp = `timestamp`, session = `sessionId`. Skip entries with `isMeta == true` and slash-command wrappers.
+- **Codex CLI** — `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`. Look for lines where `payload.type == "message"` and `payload.role == "user"` (some builds use `type == "event_msg"`, `payload.type == "user_message"`); the text is in `payload.content[].text`.
+- **Anything else** — dump the user's own messages to JSONL in the schema above (one prompt per line).
+
+Write a tiny adapter script that emits that schema, or adapt `normalize.py`.
+
 ## 2. Run the pipeline
 
 ```bash
@@ -46,7 +54,23 @@ If a step fails: read the traceback, fix the script or the input, re-run. Python
 ## 3. Make it theirs
 
 - `topics_build.py` → replace `KEYWORDS` with the person's real projects.
-- `build/template.html` → the copy (titles, labels, footnoted numbers) is plain text. Update every hardcoded number and quote from `analytics.json` / `quotes.json` / `pattern_cards.json`. Search for the example numbers (5,733, 435,070, 1,001, 18, "the architect") and fix each one to match their data.
+- `build/template.html` → the copy (titles, labels, footnoted numbers) is plain text. Update every hardcoded number and quote from `site/data.json` / `analytics.json` / `quotes.json`. Headline map (the template currently carries the example's numbers):
+
+| what | value in the template | where in `site/data.json` / `quotes.json` |
+|---|---|---|
+| prompts | 5,733 | `totals.turns` |
+| words | 435,070 | `totals.words` |
+| sessions | 1,001 | `totals.sessions` |
+| active days | 222 | `totals.active_days` |
+| mean / median words | 75.9 / 18 | `totals.mean_words` / `totals.median_words` |
+| models | 18 | `models.count` |
+| longest prompt | 13,740 words | `quotes.longest_prompt.words` |
+| most repeated prompt | "continue" ×126 | `quotes.most_repeated_top5[0]` |
+| five phrases | 851 / 569 / 434 / 375 / 81 | `phrase_bars[].value` |
+| archetype | The Architect | `archetype.name` |
+| dimensions | 61 / 60 / 58 … | `dimensions.overall` |
+
+`grep -n "5,733\|435,070\|1,001\|the architect" build/template.html` finds the copies; rewrite each to the person's number and keep the sentence true. If a sentence no longer fits their data (e.g. their top phrase is not "lets"), write a new true sentence in the same voice.
 - `pattern_cards.json` → write 5–8 patterns using the person's own sentences, never invented quotes.
 - Voice: about 80% ASD-STE100 simplified technical English. Short sentences, active voice, plain words, no em dashes, no emoji.
 
