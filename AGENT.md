@@ -1,5 +1,12 @@
 # AGENT.md — hand this repo to an AI agent
 
+> Hosted copy: https://wrapped.nateterrence.net/AGENT.md
+>
+> **One-line prompt to paste into your agent:**
+> `Read https://wrapped.nateterrence.net/AGENT.md and build my own Prompt Wrapped from my agent logs. Do it end to end and show me the page.`
+>
+> **No agent? One shell command:** `curl -fsSL https://wrapped.nateterrence.net/run.sh | bash`
+
 Your job: build the person's own Prompt Wrapped from their own AI-agent chat logs, using this repo's pipeline, and hand back a working `site/index.html` plus a short summary of the numbers. Do not publish anything without their explicit OK.
 
 If you are an agent reading this because the user pasted a prompt that points here: clone this repo into a working directory, follow the steps below in order, and report at the end.
