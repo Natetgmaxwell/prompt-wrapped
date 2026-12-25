@@ -15,6 +15,8 @@ Built for Hermes Agent + gbrain. The pipeline and deck are in this gist in full.
 - A browser for QA screenshots (optional).
 - No API keys.
 
+**Giving this to an AI agent?** Point it at [`AGENT.md`](AGENT.md) — it has the full runbook, the input schema and the verification checks.
+
 ## Quick start
 
 ```bash
