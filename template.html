@@ -1293,6 +1293,7 @@ h1,h2,h3,p,blockquote{margin:0}
         <div class="leash-acts">
           <a class="btn btn-acid" href="top_prompts_2026.txt" download>Download top prompts 2026 (.txt)</a>
           <a class="btn btn-ghost" id="gist-link" href="/*__GIST__*/" target="_blank" rel="noopener">Source on GitHub</a>
+          <button class="btn btn-ghost" type="button" id="copy-agent">Copy the prompt for your agent</button>
           <button class="btn btn-ghost" type="button" data-postx="leash">Post on X →</button>
           <button class="btn btn-ghost" type="button" id="replay-top">Replay from the top</button>
           <button class="btn btn-ghost" type="button" data-sound aria-pressed="false" title="Toggle sound">Sound on</button>
@@ -1807,6 +1808,13 @@ h1,h2,h3,p,blockquote{margin:0}
     ['x/x-5-source.png','open source']
   ];
   var DEFAULT_TEXT = "prompt wrapped 2026: I counted a year of prompting an AI agent. 5,733 prompts, 435,070 words, 1,001 sessions, 18 models, 1 brain.\n\nmy agent built this from the logs. open source, run it on your own:";
+  var AGENT_PROMPT = "Build me my own Prompt Wrapped: a year in review from my own AI agent logs.\n\nRead the runbook and do it end to end: https://github.com/Natetgmaxwell/prompt-wrapped/blob/main/AGENT.md\n\nUse my own chat logs (Hermes ~/.hermes/state.db, gbrain session-corpus, or any export I give you). Count only what I actually typed: drop cron jobs, automated sessions and job dispatch briefs. If you cannot find my logs, ask me where they are. Do not invent numbers or quotes. Do not publish anything until I say so.\n\nWhen it is built, give me site/index.html and the key numbers: total prompts, words, sessions, active days, top phrases, and my archetype verdict.";
+  function copyStr(text, btn, label){
+    var old = btn.textContent;
+    function done(ok){ btn.textContent = ok ? 'Copied' : 'Select + copy'; setTimeout(function(){ btn.textContent = old; }, 1600); }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+    else { done(false); }
+  }
   function shareUrl(){
     var u = new URL(location.href);
     var t = u.searchParams.get('theme');
@@ -1851,10 +1859,19 @@ h1,h2,h3,p,blockquote{margin:0}
       '</div>'+
       '<div class="sh-k" style="margin-top:18px">The cards &middot; save them for your post</div>'+
       '<a class="btn btn-ghost sh-dl-all" href="x/share-kit.zip" download>Download all cards (.zip)</a>'+
-      '<div class="sh-grid">'+cardsHtml+'</div>';
+      '<div class="sh-grid">'+cardsHtml+'</div>'+
+      '<div class="sh-k" style="margin-top:20px">Make your own wrapped</div>'+
+      '<p class="sh-tip">Give this prompt to your agent (Claude Code, Codex, Hermes, whatever you use). It reads AGENT.md in the repo and builds your own page from your own logs.</p>'+
+      '<textarea id="sh-agent" readonly style="min-height:116px" spellcheck="false">'+AGENT_PROMPT+'</textarea>'+
+      '<div class="sh-row">'+
+        '<button class="btn btn-acid" type="button" id="sh-agent-copy">Copy the agent prompt</button>'+
+        '<a class="btn btn-ghost" href="https://github.com/Natetgmaxwell/prompt-wrapped" target="_blank" rel="noopener">github.com/Natetgmaxwell/prompt-wrapped</a>'+
+      '</div>';
     ov.appendChild(panel);
     ov.addEventListener('click', function(e){ if(e.target === ov) closeShare(); });
     panel.querySelector('.sh-close').addEventListener('click', closeShare);
+    var ac = panel.querySelector('#sh-agent-copy');
+    if(ac) ac.addEventListener('click', function(){ copyStr(AGENT_PROMPT, ac, ''); });
     var ta = panel.querySelector('#sh-text');
     panel.querySelector('#sh-x').addEventListener('click', function(){
       var text = ta.value.trim();
@@ -1897,7 +1914,12 @@ h1,h2,h3,p,blockquote{margin:0}
       if(document.querySelector('.sh-overlay')) closeShare(); else openShare();
     }
   });
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('#copy-agent') : null;
+    if(b){ e.preventDefault(); copyStr(AGENT_PROMPT, b, ''); }
+  });
   window.__openShare = openShare;
+  window.__agentPrompt = AGENT_PROMPT;
 })();
 </script>
 
